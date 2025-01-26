@@ -1,0 +1,26 @@
+
+body{
+    background-color: rgb(2, 2, 33);
+    margin: 0;
+    padding: 0;
+}
+
+[data-role="image"]{
+    background-size: cover; /* Ensures the background image covers the entire container */
+    background-position: center; /* Centers the background image */
+    background-repeat: no-repeat;
+}
+
+.header{
+    min-height: 100px;
+    width: 400px;
+    background-size: cover; /* Ensures the background image covers the entire container*/
+    background-position: center; /* Centers the background image */
+    background-repeat: no-repeat;
+}
+
+
+.sub-header{
+    color: rgb(255, 215, 250);
+    font-size: 16px;
+}
