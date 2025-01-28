@@ -1,0 +1,120 @@
+@media (min-width: 876px) {
+    .profile-text {
+      text-align: left;
+    }
+  }
+
+  
+  body  {
+    /* background: url(../images/profile_bg.jpg); */
+    background-color: black;
+    background-size: cover; /* Ensures the background image covers the entire container */
+    background-position: center; /* Centers the background image */
+    background-repeat: no-repeat;
+
+
+}
+
+
+.profile-sect{
+    margin-top: 20px;
+    margin-bottom: 0px;
+
+}
+.title{
+    font-family: 'Jacquard 24', 'Press Start 2P', 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: rgb(59, 22, 0);
+    font-size: 90px;
+    -webkit-text-stroke: 1px rgb(59, 22, 0);
+    text-shadow: 2px 2px 2px rgb(255, 224, 122), 1px -5px 3px rgb(219, 115, 71);
+    text-align: center;
+}
+
+
+.profile-body{
+    padding: 10px;
+    font-family: 'Jacquard 24', 'Press Start 2P', sans-serif;
+    position: relative;
+
+}
+
+.profile-text{
+    color: wheat;
+    font-size: 30px;
+    border-radius: 50px;
+    -webkit-text-stroke: 0.5px wheat;
+    text-shadow: 2px 2px 2px rgb(235, 78, 0), 2px -5px 6px rgb(76, 149, 3);
+}
+
+.profile-img img{
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 2px -5px 15px rgb(0, 128, 92);
+}
+
+/* .id, .email, .name{
+} */
+
+
+/* .id{
+
+}
+
+.email{
+
+} */
+
+.name{
+    font-size: 100px;
+    color: rgb(199, 255, 242);
+    -webkit-text-stroke: 2px rgb(199, 255, 242);
+
+
+} 
+
+
+#logoutButton{
+    background-color: rgb(118, 54, 17);
+    border-radius: 20px;
+}
+
+
+#logoutButton, #challenges, #characters{
+    background-color: brown;
+    color: rgb(255, 245, 218);
+    text-shadow: 2px 2px 5px rgb(0, 0, 0);
+    border-radius: 500px;
+    font-family: 'Jacquard 24','Press Start 2P','Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    font-style: normal;
+    padding: 8px;
+    text-align: center;
+}
+
+
+.pf-btn{
+    background-color: brown;
+    color: rgb(255, 226, 148);
+    text-shadow: 2px 2px 5px rgb(82, 31, 2);
+    border-radius: 500px;
+    font-family: 'Jacquard 24','Press Start 2P','Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    font-style: normal;
+    padding: 8px;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    margin: 20px;
+    box-shadow: 2px 2px 12px rgb(235, 78, 0), 2px -5px 16px rgb(76, 149, 3);
+
+}
+
+/* .pf-btn:hover{
+    background-color: blue;
+} */
+
+

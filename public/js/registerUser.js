@@ -27,6 +27,8 @@ document.addEventListener("DOMContentLoaded", function () {
         };
   
         const callback = (responseStatus, responseData) => {
+
+          localStorage.removeItem("user_id");
           console.log("responseStatus:", responseStatus);
           console.log("responseData:", responseData);
           if (responseStatus == 200) {
@@ -34,6 +36,9 @@ document.addEventListener("DOMContentLoaded", function () {
             if (responseData.token) {
               // Store the token in local storage
               localStorage.setItem("token", responseData.token);
+              // Redirect or perform further actions for logged-in user
+              localStorage.setItem("user_id", responseData.user_id);
+
               // Redirect or perform further actions for logged-in user
               window.location.href = "profile.html";
             }

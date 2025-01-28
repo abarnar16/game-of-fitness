@@ -36,7 +36,7 @@ module.exports.insertNewUser = (data, callback) => {
 // ##############################################################
 //  QN 2) GET /users
 // ##############################################################
-module.exports.retrieveAllUsers = (callback) => {
+module.exports.retreiveUserById = (callback) => {
     const SQLSTATEMENT = `
         SELECT * FROM User;
     `;
@@ -90,8 +90,8 @@ module.exports.checkUser = (data, callback) =>
     module.exports.insertUser = (data, callback) =>
         {
             const SQLSTATMENT = `
-            INSERT INTO User (username, email, password, created_on, updated_on, last_login_on)
-            VALUES (?, ?, ?, NOW(), NOW(), NOW());
+            INSERT INTO User (username, email, password, skillpoints)
+            VALUES (?, ?, ?, 0);
             `;
         const VALUES = [data.username, data.email, data.password];
         
@@ -102,10 +102,13 @@ module.exports.checkUser = (data, callback) =>
         module.exports.checkLogin = (data, callback) =>
             {
                 const SQLSTATMENT = `
-                        SELECT password FROM User
+                        SELECT password, user_id FROM User
                         WHERE username = ?;
                 `;
             const VALUES = [data.username];
             
             pool.query(SQLSTATMENT, VALUES, callback);    
             };
+
+
+    

@@ -421,6 +421,24 @@ module.exports.getCharacterHistory = (req, res, next) =>
     model.getCharacterHistory(data, callback);
 }
 
+module.exports.getCharactersById = (req, res, next) =>
+    {
+        const data = {
+            user_id : req.params.user_id
+        }
+        const callback = (error, results, feilds) =>{
+            if(error){
+                console.error("Error getCharactersHistory:", error);
+                return res.status(500).json({ error: "Internal Server Error" });
+    
+            }else{
+               
+                res.status(200).json(results);
+            }
+        }
+        model.getCharactersById(data, callback);
+    }
+
 // ##############################################################
 //  GET /characters/leaderboard/
 // ############################################################## 
@@ -468,7 +486,7 @@ module.exports.getHouseRank = (req, res, next) =>
                     message : "Here are the ranks of houses based on experience_points!",
                     houseRanks: rank
                 }
-                res.status(200).json(response);
+                res.status(201).json(response);
             }
         }
         model.getHouseRank(callback);

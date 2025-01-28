@@ -1,28 +1,20 @@
 document.addEventListener("DOMContentLoaded", function () {
-    const loginButton = document.getElementById("loginButton");
-    const registerButton = document.getElementById("registerButton");
-    const profileButton = document.getElementById("profileButton");
-    const logoutButton = document.getElementById("logoutButton");
-  
-    // Check if token exists in local storage
-    const token = localStorage.getItem("token");
-    if (token) {
-      // Token exists, show profile button and hide login and register buttons
-      loginButton.classList.add("d-none");
-      registerButton.classList.add("d-none");
-      profileButton.classList.remove("d-none");
-      logoutButton.classList.remove("d-none");
-    } else {
-      // Token does not exist, show login and register buttons and hide profile and logout buttons
-      loginButton.classList.remove("d-none");
-      registerButton.classList.remove("d-none");
-      profileButton.classList.add("d-none");
-      logoutButton.classList.add("d-none");
-    }
-  
-    logoutButton.addEventListener("click", function () {
-      // Remove the token from local storage and redirect to index.html
+  // Select the logout button in the body
+  const logoutButton = document.getElementById("logoutButton");
+
+  // Check if the logout button exists before adding an event listener
+  if (logoutButton) {
+    logoutButton.addEventListener("click", function (e) {
+      e.preventDefault(); // Prevent the default behavior of the link
+      console.log("Logout button clicked"); // Debugging log to verify click
+
+      // Remove the token from local storage
       localStorage.removeItem("token");
+      localStorage.removeItem("user_id");
+
+      // Redirect the user to the index page
       window.location.href = "index.html";
     });
-  });
+  }
+});
+

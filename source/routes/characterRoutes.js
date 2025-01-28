@@ -76,6 +76,7 @@ router.get('/leaderboard', controller.getLeaderboard);
 // ##############################################################
 // Ranks houses by total experience_points (Status 200)
 router.get('/house/ranks', controller.getHouseRank);
+router.get('/:user_id', controller.getCharactersById);
 
 
 module.exports = router;

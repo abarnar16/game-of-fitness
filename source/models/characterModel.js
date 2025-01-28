@@ -314,6 +314,20 @@ module.exports.getCharacterHistory = (data, callback) => {
 };
 
 
+    module.exports.getCharactersById= (data, callback) => {
+        // Selects Character Info, then Artifact info, and Quest Info lastly.
+        // LEFT JOIN - if there is no associated character_id in either UserQuest or UserArtifact tables, null will be returned instead of 0 rows in results
+        const SQLSTATMENT = `
+            
+
+SELECT * FROM characters
+WHERE user_id = ?;
+        `;
+    
+        const VALUES = [data.user_id];
+    
+        pool.query(SQLSTATMENT, VALUES, callback);
+    };
 
 // ##############################################################
 //  GET /characters/leaderboard/

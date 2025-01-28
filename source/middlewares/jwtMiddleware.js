@@ -46,6 +46,7 @@ module.exports.generateToken = (req, res, next) => {
 module.exports.sendToken = (req, res, next) => {
     res.status(200).json({
       message: res.locals.message,
+      user_id: res.locals.userId,
       token: res.locals.token,
     });
   };

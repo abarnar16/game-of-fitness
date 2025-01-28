@@ -17,7 +17,7 @@ const questRoutes = require('./questRoutes');
 router.use("/quests", questRoutes);
 
 
-const registerRoutes = require('./questRoutes');
+const registerRoutes = require('./registerRoutes');
 router.use("/register", registerRoutes);
 
 

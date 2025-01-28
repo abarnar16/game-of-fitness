@@ -6,6 +6,6 @@ const  bcryptMiddleware= require('../middlewares/bcryptMiddleware');
 const jwtMiddleware = require('../middlewares/jwtMiddleware');
 
 
-router.post('/register',userController.checkUser, bcryptMiddleware.hashPassword,  userController.insertUser, jwtMiddleware.generateToken, jwtMiddleware.sendToken);
+router.post('/',userController.checkUser, bcryptMiddleware.hashPassword,  userController.insertUser, jwtMiddleware.generateToken, jwtMiddleware.sendToken);
 
 module.exports = router;

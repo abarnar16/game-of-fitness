@@ -11,12 +11,12 @@ document.addEventListener("DOMContentLoaded", function () {
           <div class="card-body">
           <span class="ranks">${house.rank}</span>
           <div class="house-flag">
-  <a href="houseRanks.html">
-    <img src="./images/house_${house.house}.png" alt="${house.house}">
-  </a>
-</div>
+          <a href="houseRanks.html">
+          <img src="./images/house_${house.house}.png" alt="${house.house}">
+          </a>
+          </div>
           <div class="house">${house.house}</div>
-          <div class="points">${house.total_experience_points}</div>
+          <div class="points">Total points: ${house.total_experience_points}</div>
           </div>
         `;
   

@@ -1,26 +1,53 @@
+@media (max-width: 767px) {
+    #div2 {
+        margin-right: 0 !important;
+    }
+    #div3 {
+        margin-left: 0 !important;
+    }
+}
+
+
 #houseRank{
-    background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.702), rgba(0, 0, 0, 0)), url("../images/leaderboard_bg.jpg");
+    background: url(../images/houseRanks_bg.jpg);
     font-family: 'Jacquard 24', 'Press Start 2P', 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    
+    background-size: cover; /* Ensures the background image covers the entire container */
+    background-position: center; /* Centers the background image */
+    background-repeat: no-repeat;
+}
+
+.title{
+    color: rgb(59, 22, 0);
+    font-size: 80px;
+    border-radius: 50px;
+    -webkit-text-stroke: 1px rgb(59, 22, 0);
+    text-shadow: 2px 2px 2px rgb(159, 74, 0), 2px 2px 6px rgb(189, 160, 0);
 }
 
 #div1{
     background: url(../images/plaque_gold.jpg);
+    box-shadow: 2px 3px 25px goldenrod;
 
 }
 
 #div2{
     background: url(../images/plaque_silver.jpg);
+    box-shadow: 2px 3px 25px silver;
+
 
 }
 
 #div3{
     background: url(../images/plaque_bronze.jpg);
+    box-shadow: 2px 3px 25px rgb(67, 16, 0);
+
     
 }
 
 #div4,#div5{
     background: url(../images/plaque_green.jpg);
+    box-shadow: 0px 0px 25px rgb(69, 87, 69);
+
 
 }
 
@@ -32,6 +59,54 @@
     background-position: center; /* Centers the background image */
     background-repeat: no-repeat;
 }
+
+.house-flag a img{
+    height: 120px;
+    filter: drop-shadow(0px 0px 20px rgb(176, 52, 3)); /* Apply drop shadow */
+}
+
+.card-body{
+    position: relative;
+}
+
+
+.ranks {
+    position: absolute; /* Allows precise placement */
+    top: 10px; /* Adjusts distance from the top */
+    left: 10px; /* Adjusts distance from the left */
+    background: rgb(146, 99, 45); /* Highlight for visibility */
+    color: rgb(0, 0, 0);
+    font-weight: bold;
+    text-shadow: 0px 0px 5px rgb(255, 187, 0), 0px -5px 5px rgb(49, 2, 2);
+    box-shadow: 2px 2px 5px rgb(64, 1, 1);
+    font-size: 34px;
+    padding: 5px 15px;
+    border-radius: 50%; /* Optional: Makes it circular */
+    z-index: 10; /* Ensures it stays above other elements */
+  }
+
+
+  .house{
+    margin-top: -15px;
+    font-size: 35px;
+    -webkit-text-stroke: 0.3px black;
+    color: black;
+    text-shadow: 0px 0px 5px rgb(255, 187, 0), 0px -5px 5px rgb(49, 2, 2);
+
+  }
+
+
+  .points{
+    margin-top: -15px;
+    font-size: 30px;
+    -webkit-text-stroke: 0.3px rgb(67, 0, 0);
+    color: rgb(67, 0, 0);
+    text-shadow: 0px 0px 5px rgb(255, 187, 0), 0px -5px 5px rgb(0, 0, 0);
+   
+  }
+
+
+
 
 
 

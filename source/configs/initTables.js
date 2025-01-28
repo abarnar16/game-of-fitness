@@ -15,6 +15,8 @@ DROP TABLE IF EXISTS Quest;
 CREATE TABLE User (
     user_id INT AUTO_INCREMENT PRIMARY KEY,
     username TEXT,
+    email TEXT NOT NULL,
+    password TEXT NOT NULL,
     skillpoints INT
 );
 

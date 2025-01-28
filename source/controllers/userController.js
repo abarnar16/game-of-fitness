@@ -147,6 +147,7 @@ module.exports.checkUser = (req, res, next) => {
   
       // Proceed to the next middleware if no issues
       res.locals.hash = req.body.password;
+
       next();
     };
   
@@ -171,7 +172,8 @@ module.exports.checkUser = (req, res, next) => {
         console.error("Error insertUser:", error);
         return res.status(500).json({ error: 'Error inserting user' });
       }
-  
+
+      
       res.locals.userId = results.insertId;
       res.locals.message = `User ${data.username} created successfully.`
       
@@ -208,6 +210,8 @@ module.exports.checkUser = (req, res, next) => {
             
 
             res.locals.hash = results[0].password
+            res.locals.userId = results[0].user_id
+
          
             }
             next();
@@ -215,3 +219,28 @@ module.exports.checkUser = (req, res, next) => {
     
         model.checkLogin(data, callback);
     }
+
+
+
+    module.exports.retreiveUserById = (req, res, next) => {
+
+        const data = {
+            user_id: req.params.user_id
+        }
+        const callback = (error, results, fields) => {
+            if (error) {
+                console.error("Error retrieveAllUsers:", error);
+                return res.status(500).json({ error: "Internal Server Error" });
+            } else {
+
+                if(!results.length){
+                res.status(404).json({message: "User Not found"});
+                }
+
+
+                res.status(200).json(results);
+            }
+        };
+    
+        model.checkUserId(data, callback);
+    };

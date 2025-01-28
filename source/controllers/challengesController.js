@@ -185,7 +185,6 @@ module.exports.validateChallengePointData = (req, res, next) => {
     };
     next();
 };
-
 // Middleware function to retreive skillpoints and pass it to the next function
 module.exports.retreiveSkillpoints = (req, res, next) => {
     const data = {
