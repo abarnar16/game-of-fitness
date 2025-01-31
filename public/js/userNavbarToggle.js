@@ -10,7 +10,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
       // Remove the token from local storage
       localStorage.removeItem("token");
-      localStorage.removeItem("user_id");
 
       // Redirect the user to the index page
       window.location.href = "index.html";

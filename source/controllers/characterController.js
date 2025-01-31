@@ -23,7 +23,7 @@ module.exports.getCharacters = (req, res, next) =>
 // Function to check if User  exists and if they have at least 5 skillpoints
     module.exports.validationNewChar = (req, res, next) => {
         const data = {
-            "user_id": req.params.user_id,
+            "user_id": res.locals.userId,
         };
     
         const callback = (error, results) => {
@@ -79,7 +79,7 @@ module.exports.getCharacters = (req, res, next) =>
     
         const data = {
             points: 5,
-            user_id: req.params.user_id,
+            user_id: res.locals.userId,
         };
     
         const callback = (error) => {
@@ -96,7 +96,7 @@ module.exports.getCharacters = (req, res, next) =>
 // Function to insert new character in characters table
     module.exports.insertNewCharacter = (req, res) => {
         const data = {
-            user_id: req.params.user_id,
+            user_id: res.locals.userId,
             name: req.body.name,
             house: req.body.house,
         };
@@ -110,7 +110,7 @@ module.exports.getCharacters = (req, res, next) =>
 
             const response = {
                 character_id: result.insertId,
-                user_id :req.params.user_id,
+                user_id :res.locals.userId,
                 name: data.name,
                 level: 1,
                 house: data.house, 
@@ -146,7 +146,7 @@ module.exports.validateOwnership = (req, res, next) => {
             return res.status(404).json({ "message": "Character Id does not exist" });  
  
         }
-        if (results[0].user_id != req.params.user_id) {
+        if (results[0].user_id != res.locals.userId) {
             return res.status(403).json({ "message": "User does not own this character" });  
         }
 
@@ -208,7 +208,7 @@ module.exports.deleteCharacter = (req, res, next) =>
 
 
 // ##############################################################
-//  POST /characters/battle/:user_id/:character_id
+//  POST /characters/battle/:character_id
 // ##############################################################
 
 // Function to check if User has at least 10 skillpoints (needed to battle), and if opponent_id is in body
@@ -220,7 +220,7 @@ module.exports.validationBattle = (req, res, next) => {
     }; 
 
     const data = {
-        "user_id": req.params.user_id,
+        "user_id": res.locals.userId
     };
 
     const callback = (error, results) => {
@@ -424,7 +424,7 @@ module.exports.getCharacterHistory = (req, res, next) =>
 module.exports.getCharactersById = (req, res, next) =>
     {
         const data = {
-            user_id : req.params.user_id
+            user_id : res.locals.userId
         }
         const callback = (error, results, feilds) =>{
             if(error){

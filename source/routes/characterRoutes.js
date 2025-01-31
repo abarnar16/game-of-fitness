@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 
 const controller = require('../controllers/characterController');
+const jwtMiddleware = require('../middlewares/jwtMiddleware');
 
 // ##############################################################
 //  GET /characters 
@@ -9,36 +10,36 @@ const controller = require('../controllers/characterController');
 router.get('/', controller.getCharacters);
 
 // ##############################################################
-//  POST /characters/:user_id
+//  POST /characters
 // ##############################################################
 // User Id does not exist (Status 404)
 // User does not have enough skillpoints to post new character (5 skillpoints will be deducted to create a new character) (Status 400)
 // Character name already exists (Status 409)
 // Missing feilds in body (Status 400) --> Name and house needed
 // New character added to characters table and 5 skillpoints deducted from user (Status 201)
-router.post('/:user_id', controller.validationNewChar, controller.subtractSkillpoints,controller.checkNameExistence, controller.insertNewCharacter);
+router.post('/', jwtMiddleware.verifyToken, controller.validationNewChar, controller.subtractSkillpoints,controller.checkNameExistence, controller.insertNewCharacter);
 
 
 // ##############################################################
-//  PUT /characters/:user_id/:character_id
+//  PUT /characters/:character_id
 // ##############################################################
 // Character Id does not exist (Status 404)
 // User does not own character (Status 403)
 // Character name already exists (Status 409)
 // Missing feilds in body (Status 400)
 // Updated character added to characters table (Status 200)
-router.put('/:user_id/:character_id', controller.validateOwnership, controller.checkNameExistence, controller.updateCharacter );
+router.put('/:character_id',jwtMiddleware.verifyToken, controller.validateOwnership, controller.checkNameExistence, controller.updateCharacter );
 
 // ##############################################################
-//  DELETE /characters/:user_id/:character_id
+//  DELETE /characters/:character_id
 // ##############################################################
 // Character Id does not exist (Status 404)
 // User does not own character (Status 403)
 // Deletes character from characters, userartifact and userquest tables (Status 200)
-router.delete('/:user_id/:character_id', controller.validateOwnership, controller.deleteCharacter );
+router.delete('/:character_id',jwtMiddleware.verifyToken, controller.validateOwnership, controller.deleteCharacter );
 
 // ##############################################################
-//  POST /characters/battle/:user_id/:character_id
+//  POST /characters/battle/:character_id
 // ##############################################################
 // Character Id does not exist (Status 404)
 // User does not own character (Status 403)
@@ -46,24 +47,24 @@ router.delete('/:user_id/:character_id', controller.validateOwnership, controlle
 // Missing feilds (Status 400)
 // Does not have minimum 10 skillpoints needed to battle (Status 400)
 // Subtracts 10 skillpoints from User, add 20 experience_points if user_character has more artifacts than opponent character, else no points added. Returns results (Status 201)
-router.post('/battle/:user_id/:character_id', controller.validateOwnership, controller.validationBattle, controller.subtractSkillpoints, controller.retreiveArtifactCount, controller.addExperiencePoints);
+router.post('/battle/:character_id',jwtMiddleware.verifyToken, controller.validateOwnership, controller.validationBattle, controller.subtractSkillpoints, controller.retreiveArtifactCount, controller.addExperiencePoints);
 
 // ##############################################################
-//  PATCH /characters/level_up/:user_id/:character_id
+//  PATCH /characters/level_up/:character_id
 // ##############################################################
 // Character Id does not exist (Status 404)
 // User does not own character (Status 403)
 // Does not have minimum experience_points of 50 to level up (Status 400)
 // Subtracts 50 experience_points from character, and increments level. Returns results (Status 200)
-router.patch('/level_up/:user_id/:character_id', controller.validateOwnership, controller.validatePointsLevelUp, controller.subtractExperiencePoints);
+router.patch('/level_up/:character_id',jwtMiddleware.verifyToken, controller.validateOwnership, controller.validatePointsLevelUp, controller.subtractExperiencePoints);
 
 // ##############################################################
-//  GET /characters/stats/:user_id/:character_id
+//  GET /characters/stats/:character_id
 // ##############################################################
 // Character Id does not exist (Status 404)
 // User does not own character (Status 403)
 // Displays character's details, including its artifact and quest history (Status 200)
-router.get('/stats/:user_id/:character_id', controller.validateOwnership, controller.getCharacterHistory);
+router.get('/stats/:character_id', jwtMiddleware.verifyToken, controller.validateOwnership, controller.getCharacterHistory);
 
 // ##############################################################
 //  GET /characters/leaderboard/
@@ -76,7 +77,9 @@ router.get('/leaderboard', controller.getLeaderboard);
 // ##############################################################
 // Ranks houses by total experience_points (Status 200)
 router.get('/house/ranks', controller.getHouseRank);
-router.get('/:user_id', controller.getCharactersById);
+
+
+router.get('/id',jwtMiddleware.verifyToken, controller.getCharactersById);
 
 
 module.exports = router;

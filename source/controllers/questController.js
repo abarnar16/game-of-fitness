@@ -32,7 +32,7 @@ module.exports.getQuests = (req, res, next) =>
         }
 
         const data = {
-            "user_id": req.params.user_id,
+            "user_id": res.locals.userId,
             "character_id" : req.params.character_id,
             "quest_id" : req.body.quest_id,
 
@@ -84,7 +84,7 @@ module.exports.getQuests = (req, res, next) =>
         
             const data = {
                 skillpoints : questInfo[0].required_skillpoints,
-                user_id: req.params.user_id,
+                user_id: res.locals.userId,
                 experience_points: questInfo[0].reward_points,
                 character_id: req.params.character_id
 
@@ -105,7 +105,7 @@ module.exports.getQuests = (req, res, next) =>
 // Inserts detilas to userQuest table
  module.exports.questComplete = (req, res, next) => {
             const data = {
-                user_id: req.params.user_id,
+                user_id: res.locals.userId,
                 character_id: req.params.character_id,
                 quest_id: req.body.quest_id,
             };

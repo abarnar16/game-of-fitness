@@ -29,7 +29,7 @@ module.exports.getArtifacts = (req, res, next) =>
         }
 
         const data = {
-            "user_id": req.params.user_id,
+            "user_id": res.locals.userId,
             "artifact_id" : req.body.artifact_id
         };
     
@@ -68,7 +68,7 @@ module.exports.getArtifacts = (req, res, next) =>
         
             const data = {
                 points: req.points,
-                user_id: req.params.user_id,
+                user_id: res.locals.userId
             };
         
             const callback = (error) => {
@@ -85,7 +85,7 @@ module.exports.getArtifacts = (req, res, next) =>
 // Function to add details to UserArtifact table
  module.exports.buyArtifact = (req, res, next) => {
             const data = {
-                user_id: req.params.user_id,
+                user_id: res.locals.userId,
                 character_id: req.params.character_id,
                 artifact_id: req.body.artifact_id,
             };

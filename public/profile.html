@@ -59,15 +59,7 @@
               <li class="nav-item">
                   <a class="nav-link" href="challenges.html">Challenges</a>
                 </li>
-              <li class="nav-item">
-                <a class="nav-link" href="characters.html">Characters</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="artifacts.html">Artifacts</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="quests.html">Quests</a>
-              </li>
+             
             </ul>
           </div>
           <div class="collapse navbar-collapse" id="navbarNav">
@@ -93,13 +85,55 @@
         </div>
       <div class="container">
         <div id="characterList" class="row"></div>
-        <div class="buttons m-3 d-flex justify-content-center">
-            <div id="logoutButton" href="#" class="pf-btn col-4">Logout</div>
-            <a id="characters" href="userCharacter.html" class="pf-btn col-4">View Characters</a>
-<a id="challenges" href="userChallenges.html" class="pf-btn col-4">View Challenges</a>
 
 
+        <div class="container my-5">
+          <div class="row justify-content-center text-center g-3">
+              <div class="col-12 col-md-6 col-lg-3">
+                  <a id="Edit" class="btn btn-primary w-100">Edit User</a>
+              </div>
+              <div class="col-12 col-md-6 col-lg-3">
+                  <a id="characters" href="userCharacter.html" class="btn btn-secondary w-100">View Characters</a>
+              </div>
+              <div class="col-12 col-md-6 col-lg-3">
+                  <a id="challenges" href="userChallenges.html" class="btn btn-warning w-100">View Challenges</a>
+              </div>
+              <div class="col-12 col-md-6 col-lg-3">
+                  <div id="logoutButton" class="btn btn-danger w-100">Logout</div>
+              </div>
+          </div>
       </div>
+      
+
+
+<!-- Edit User Modal -->
+<div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="editUserModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title" id="editUserModalLabel">Edit User</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+              <form id="editUserForm">
+                  <div class="mb-3">
+                      <label for="editUsername" class="form-label">Edit Username</label>
+                      <input type="text" class="form-control" id="editUsername" placeholder="Enter new username" required>
+                  </div>
+                  <div class="mb-3">
+                      <label for="editEmail" class="form-label">Edit Email</label>
+                      <input type="email" class="form-control" id="editEmail" placeholder="Enter new email" required>
+                  </div>
+                  <button type="submit" class="btn btn-primary">Save Changes</button>
+              </form>
+          </div>
+      </div>
+  </div>
+</div>
+
+
+
+
     </div>
 </div>
 

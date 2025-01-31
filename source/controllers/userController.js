@@ -103,9 +103,9 @@ module.exports.checkUserId = (req, res, next) => {
 // Function to update User and display response
 module.exports.updateUserById = (req, res, next) => {
     const data = {
-        user_id: req.params.user_id,
+        user_id: res.locals.userId,
         username: req.body.username,
-        skillpoints: req.body.skillpoints
+        email: req.body.email
     };
 
     const callback = (error, results) => {
@@ -147,7 +147,6 @@ module.exports.checkUser = (req, res, next) => {
   
       // Proceed to the next middleware if no issues
       res.locals.hash = req.body.password;
-
       next();
     };
   
@@ -188,59 +187,54 @@ module.exports.checkUser = (req, res, next) => {
 // ##############################################################
 // Check details for Login
 // ############################################################## 
-  module.exports.checkLogin = (req, res, next) =>
-    {
-       
-    
-        const data = {
-            username: req.body.username,
+module.exports.checkLogin = (req, res, next) => {
+    const data = {
+        username: req.body.username,
+    };
+
+    const callback = (error, results, fields) => {
+        if (error) {
+            console.error("Error checkLogin:", error);
+            return res.status(500).json({ error: "Internal Server Error" });
         }
-    
-        const callback = (error, results, fields) => {
-            if (error) {
-                console.error("Error checkLogin:", error);
-                
-                res.status(500).json(error);
-            } else {
-               
-            if (!results.length) {
-                return res.status(404).json({ message: 'User not found' });
-            }
 
-            
-
-            res.locals.hash = results[0].password
-            res.locals.userId = results[0].user_id
-
-         
-            }
-            next();
+        if (!results.length) {
+            return res.status(404).json({ message: "User not found" });
         }
-    
-        model.checkLogin(data, callback);
-    }
+
+        res.locals.hash = results[0].password; // ✅ Ensures hash is properly stored
+        res.locals.userId = results[0].user_id; // ✅ Ensures userId is properly stored
+
+        console.log("User ID Retrieved:", res.locals.userId); // ✅ Debugging
+        console.log("Hashed Password Retrieved:", res.locals.hash); // ✅ Debugging
+
+        next(); // ✅ Only call next() after data is successfully retrieved
+    };
+
+    model.checkLogin(data, callback);
+};
+
 
 
 
     module.exports.retreiveUserById = (req, res, next) => {
-
         const data = {
-            user_id: req.params.user_id
-        }
+            user_id: res.locals.userId
+        };
+    
         const callback = (error, results, fields) => {
             if (error) {
-                console.error("Error retrieveAllUsers:", error);
+                console.error("Error retrieveUserById:", error);
                 return res.status(500).json({ error: "Internal Server Error" });
-            } else {
-
-                if(!results.length){
-                res.status(404).json({message: "User Not found"});
-                }
-
-
-                res.status(200).json(results);
             }
+    
+            if (!results.length) {
+                return res.status(404).json(res.locals.userId); // ✅ Added return to stop execution
+            }
+    
+            return res.status(200).json(results); // ✅ Use return to prevent multiple responses
         };
     
         model.checkUserId(data, callback);
     };
+    

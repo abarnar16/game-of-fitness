@@ -59,15 +59,7 @@
               <li class="nav-item">
                   <a class="nav-link" href="challenges.html">Challenges</a>
                 </li>
-              <li class="nav-item">
-                <a class="nav-link" href="characters.html">Characters</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="artifacts.html">Artifacts</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="quests.html">Quests</a>
-              </li>
+          
             </ul>
           </div>
           <div class="collapse navbar-collapse" id="navbarNav">
@@ -88,11 +80,68 @@
       <div class="container">
           <div class="col-12">
             <h1 class="title text-center">Your characters</h1>
+          <button id="createCharacter">Create Character!</button>
+            
           </div>
         </div>
       </div>
       <div class="container">
         <div id="characterList" class="row"></div>
+
+        <!-- Create Character Modal -->
+<div class="modal fade" id="createCharacterModal" tabindex="-1" aria-labelledby="createCharacterModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title" id="createCharacterModalLabel">Create New Character</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+              <form id="createCharacterForm">
+                  <div class="mb-3">
+                      <label for="characterName" class="form-label">Character Name</label>
+                      <input type="text" class="form-control" id="characterName" placeholder="Enter character name" required>
+                  </div>
+                  <div class="mb-3">
+                      <label for="characterHouse" class="form-label">Character House</label>
+                      <input type="text" class="form-control" id="characterHouse" placeholder="Enter character house" required>
+                  </div>
+                  <button type="submit" class="btn btn-primary">Create Character</button>
+              </form>
+          </div>
+      </div>
+  </div>
+</div>
+
+
+
+        <!-- Edit Character Modal -->
+<div class="modal fade" id="editCharacterModal" tabindex="-1" aria-labelledby="editCharacterModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title" id="editCharacterModalLabel">Edit Character</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+              <form id="editCharacterForm">
+                  <div class="mb-3">
+                      <label for="editCharacterName" class="form-label">Edit Name</label>
+                      <input type="text" class="form-control" id="editCharacterName" placeholder="Enter new name" required>
+                  </div>
+                  <div class="mb-3">
+                      <label for="editCharacterHouse" class="form-label">Edit House</label>
+                      <input type="text" class="form-control" id="editCharacterHouse" placeholder="Enter new house" required>
+                  </div>
+                  <button type="submit" class="btn btn-primary">Save Changes</button>
+              </form>
+          </div>
+      </div>
+  </div>
+</div>
+
+
+
       </div>
     </section>
     </main>

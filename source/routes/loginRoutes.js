@@ -7,5 +7,4 @@ const jwtMiddleware = require('../middlewares/jwtMiddleware');
 
 router.post('/',userController.checkLogin, bcryptMiddleware.comparePassword,  jwtMiddleware.generateToken, jwtMiddleware.sendToken);
 
-
 module.exports = router;

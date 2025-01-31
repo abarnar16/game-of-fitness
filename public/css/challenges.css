@@ -19,3 +19,21 @@ body{
     border-radius: 20px;
 
 }
+
+.review-stars {
+    display: flex;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.star {
+    color: gray;
+    transition: color 0.3s;
+    padding: 5px;
+}
+
+.star:hover,
+.star.active {
+    color: gold;
+}

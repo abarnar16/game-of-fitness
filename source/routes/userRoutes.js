@@ -2,6 +2,8 @@ const express = require('express');
 const router = express.Router();
 
 const controller = require('../controllers/userController');
+const jwtMiddleware = require('../middlewares/jwtMiddleware');
+
 
 // ##############################################################
 //  QN 1) POST /users
@@ -9,24 +11,22 @@ const controller = require('../controllers/userController');
 router.post('/', controller.checkUsernameExistence ,controller.insertNewUser);
 
 
-
-
-
 // ##############################################################
 //  QN 1) GET /users/:user_id
 // ##############################################################
+router.get('/all', controller.retrieveAllUsers);
 
 
 
 // // ##############################################################
 // //  QN 2) GET /users
 // // ##############################################################
-router.get('/:user_id', controller.retreiveUserById);
+router.get('/',jwtMiddleware.verifyToken, controller.retreiveUserById);
 
 // // ##############################################################
-// //  QN 3) PUT /users/{user_id}
+// //  QN 3) PUT /users/
 // // ##############################################################
-// router.put('/:user_id', controller.checkUserId, controller.checkUsernameExistence,  controller.updateUserById);
+router.put('/', jwtMiddleware.verifyToken, controller.checkUsernameExistence,  controller.updateUserById);
 
 
 

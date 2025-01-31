@@ -3,8 +3,8 @@ document.addEventListener("DOMContentLoaded", function () {
     url = new URL(document.URL);
     const urlParams = url.searchParams;
     const characterId = urlParams.get("character_id");
-    const userId = localStorage.getItem("user_id");
-  
+    const token = localStorage.getItem("token");
+
     const callbackForUserInfo = (responseStatus, responseData) => {
       console.log("responseStatus:", responseStatus);
       console.log("responseData:", responseData);
@@ -14,17 +14,15 @@ document.addEventListener("DOMContentLoaded", function () {
       questData.forEach((quest) => {
         const displayItem = document.createElement("div");
         displayItem.className =
-          "col-lg-3 col-md-4 col-sm-6 col-xs-12 p-3";
+          "col-12";
         displayItem.innerHTML = `
           <div class="quest-card">
-              <div class="quest-card-body" >
-              <img src="./images/quest_${quest.quest_id}.jpg" class="quest-card-img">
-                  <p class="quest-card-text">
-                      Quest id: ${quest.quest_id}<br>
-                      Name: ${quest.quest_name}<br>
-                      Description : ${quest.quest_description}<br>
-                      Reward points: ${quest.quest_reward}<br>
-                  </p>
+              <div class="quest-card-body" style="background-image: url('../images/quests/quest_${quest.quest_id}.png');">
+                  <div class="quest-card-text">
+           <span class="corner-id">${quest.quest_id}</span>
+                       <h3>${quest.quest_name}</h3>
+                      ${quest.quest_description}<br>
+                  </div>
               </div>
           </div>
           `;
@@ -32,5 +30,5 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     };
   
-    fetchMethod(currentUrl + `/api/characters/stats/${userId}/${characterId}`, callbackForUserInfo);
+    fetchMethod(currentUrl + `/api/characters/stats/${characterId}`,callbackForUserInfo, "GET", null, token);
   });

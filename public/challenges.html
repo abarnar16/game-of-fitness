@@ -59,15 +59,7 @@
               <li class="nav-item">
                   <a class="nav-link" href="challenges.html">Challenges</a>
                 </li>
-              <li class="nav-item">
-                <a class="nav-link" href="characters.html">Characters</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="artifacts.html">Artifacts</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="quests.html">Quests</a>
-              </li>
+            
             </ul>
           </div>
           <div class="collapse navbar-collapse" id="navbarNav">
@@ -89,11 +81,55 @@
           <div class="col-12">
             <h1 class="title text-center">Challenges</h1>
           </div>
-          <button> <a href="createChallenge.html">Create Challenge!</a></button>
+          <button id="createChallenge"> <a href="createChallenge.html">Create Challenge!</a></button>
+          <div class="modal fade" id="addChallengeModal" tabindex="-1" aria-labelledby="addChallengeModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addChallengeModalLabel">Add New Challenge</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="addChallengeForm">
+                            <div class="mb-3">
+                                <label for="challengeName" class="form-label">Challenge Name</label>
+                                <input type="text" class="form-control" id="challengeName" placeholder="Enter challenge name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="challengeSkillpoints" class="form-label">Skillpoints</label>
+                                <input type="number" class="form-control" id="challengeSkillpoints" placeholder="Enter skillpoints" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Create Challenge</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+          
         </div>
       </div>
       <div class="container">
         <div id="challengeList" class="row"></div>
+
+        <!-- Notes Modal -->
+<div class="modal fade" id="notesModal" tabindex="-1" aria-labelledby="notesModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title" id="notesModalLabel">Add Notes</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+              <textarea id="challengeNotes" class="form-control" placeholder="Write your notes here..." rows="4"></textarea>
+          </div>
+          <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+              <button id="submitNotes" class="btn btn-primary">Submit</button>
+          </div>
+      </div>
+  </div>
+</div>
+
       </div>
     </section>
     </main>

@@ -2,7 +2,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const callback = (responseStatus, responseData) => {
       console.log("responseStatus:", responseStatus);
       console.log("responseData:", responseData);
-  
+      
       const characterList = document.getElementById("characterList");
       (responseData.leaderboard).forEach((character) => {
         const displayItem = document.createElement("div");

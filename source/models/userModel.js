@@ -63,14 +63,13 @@ module.exports.checkUserId = (data, callback) => {
 module.exports.updateUserById = (data, callback) => {
     const SQLSTATMENT = `
         UPDATE User
-        SET username = ?, skillpoints = ?
+        SET username = ?, email = ?
         WHERE user_id = ?;
     `;
-    const VALUES = [data.username, data.skillpoints, data.user_id];
+    const VALUES = [data.username, data.email, data.user_id];
 
     pool.query(SQLSTATMENT, VALUES, callback);
 };
-
 
 
 module.exports.checkUser = (data, callback) =>
@@ -111,4 +110,11 @@ module.exports.checkUser = (data, callback) =>
             };
 
 
-    
+            module.exports.retrieveAllUsers = ( callback) => {
+                const SQLSTATMENT = `
+                    SELECT username, email, skillpoints FROM User;
+                    
+                `;
+            
+                pool.query(SQLSTATMENT, callback);
+            };

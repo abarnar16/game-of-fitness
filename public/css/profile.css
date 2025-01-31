@@ -81,7 +81,7 @@
 }
 
 
-#logoutButton, #challenges, #characters{
+.btn{
     background-color: brown;
     color: rgb(255, 245, 218);
     text-shadow: 2px 2px 5px rgb(0, 0, 0);

@@ -18,64 +18,73 @@ const tokenAlgorithm = process.env.JWT_ALGORITHM;
 // MIDDLEWARE FUNCTION FOR GENERATING JWT TOKEN
 //////////////////////////////////////////////////////
 module.exports.generateToken = (req, res, next) => {
-    const payload = {
-      userId: res.locals.userId,
-      timestamp: new Date()
-    };
-  
-    const options = {
-      algorithm: tokenAlgorithm,
-      expiresIn: tokenDuration,
-    };
-  
-    const callback = (err, token) => {
-      if (err) {
-        console.error("Error jwt:", err);
-        res.status(500).json(err);
-      } else {
-        res.locals.token = token;
-        next();
-      }; //res.locals.token is to pass on data to next function
-    };
-  
-    const token = jwt.sign(payload, secretKey, options, callback);
+  console.log("Before Generating Token, User ID:", res.locals.userId);
+  if (!res.locals.userId) {
+      console.error("Error: Missing userId before generating token");
+      return res.status(400).json({ error: "Missing userId in token generation" });
+  }
+
+  const payload = {
+      userId: res.locals.userId,  // ✅ Ensure userId is included
+      timestamp: new Date().toISOString(),
   };
+
+  const options = {
+      algorithm: tokenAlgorithm || "HS256", // Set default HS256 algorithm
+      expiresIn: tokenDuration || "15m", // Default expiration of 15 mins
+  };
+
+  try {
+      const token = jwt.sign(payload, secretKey, options); // ✅ Remove callback
+      res.locals.token = token; // ✅ Store the token properly
+      console.log("Generated Token:", token); // Debugging
+      next();
+  } catch (err) {
+      console.error("JWT Sign Error:", err);
+      return res.status(500).json({ error: "Failed to generate token" });
+  }
+};
+
+
 //////////////////////////////////////////////////////
 // MIDDLEWARE FUNCTION FOR SENDING JWT TOKEN
 //////////////////////////////////////////////////////
 module.exports.sendToken = (req, res, next) => {
     res.status(200).json({
-      message: res.locals.message,
-      user_id: res.locals.userId,
-      token: res.locals.token,
-    });
-  };
+        message: res.locals.message,
+        token: res.locals.token
+    })
+};
+
 //////////////////////////////////////////////////////
 // MIDDLEWARE FUNCTION FOR VERIFYING JWT TOKEN
 //////////////////////////////////////////////////////
+
+
 module.exports.verifyToken = (req, res, next) => {
     const authHeader = req.headers.authorization;
-  
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return res.status(401).json({error: "No token provided"});
+
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+        return res.status(401).json({ error: "No token provided" });
     }
-  
+
     const token = authHeader.substring(7);
-  
-    if (!token) {
-      return res.status(401).json({ error: "No token provided" });
-    }
-  
-    const callback = (err, decoded) => {
-      if (err) {
+
+    try {
+        const decoded = jwt.verify(token, secretKey);
+        console.log("Decoded JWT Payload:", decoded); // ✅ Debugging line
+
+        res.locals.userId = decoded.userId;
+        res.locals.tokenTimestamp = decoded.timestamp;
+        
+        if (!res.locals.userId) {
+            return res.status(401).json({ error: "Invalid token: userId is missing" });
+        }
+
+        next();
+    } catch (err) {
+        console.error("JWT Verification Error:", err);
         return res.status(401).json({ error: "Invalid token" });
-      }
-  
-      res.locals.userId = decoded.userId;
-      res.locals.tokenTimestamp = decoded.timestamp;
-  
-      next();
-    };
-  
-    jwt.verify(token, secretKey, callback);
-  };
+    }
+};
+

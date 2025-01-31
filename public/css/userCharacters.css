@@ -81,8 +81,9 @@ body{
 
 /* Style the button */
 .btn {
+    -webkit-text-stroke: 0.5px rgb(255, 162, 0);
     padding: 10px 20px;
-    font-size: 16px;
+    font-size: 20px;
     border: 2px solid #420f04;  /* Default border color */
     background-color: #3d0e05;  /* Default background color */
     border-radius: 5px;
@@ -97,6 +98,7 @@ body{
 /* Button hover effect */
 .btn:hover {
     color: rgb(0, 0, 0);
-
+    -webkit-text-stroke: 0.5px rgb(0, 0, 0);
+    border: none;
     background-color: rgb(255, 153, 0);
 }

@@ -134,6 +134,8 @@ module.exports.insertCompletion = (data, callback) => {
     pool.query(SQLSTATEMENT, VALUES, callback);
 };
 
+
+
 // ##############################################################
 //  QN 9) GET /challenges/{challenge_id}
 // ##############################################################
@@ -153,6 +155,32 @@ module.exports.retreiveUsersByChallengeId = (data, callback) => {
 `;
         
     const VALUES = [data.challenge_id];  
+    pool.query(SQLSTATEMENT, VALUES, callback);
+ };
+    
+
+ 
+
+ module.exports.retreiveChallengesByUserId = (data, callback) => {
+    const SQLSTATEMENT = `
+    SELECT *
+    FROM fitnesschallenge 
+    WHERE creator_id = ?;
+`;
+        
+    const VALUES = [data.creator_id];  
+    pool.query(SQLSTATEMENT, VALUES, callback);
+ };
+
+
+ module.exports.retreiveAttemptedChallenges = (data, callback) => {
+    const SQLSTATEMENT = `
+    SELECT *
+    FROM userCompletion 
+    WHERE user_id = ?;
+`;
+        
+    const VALUES = [data.user_id];  
     pool.query(SQLSTATEMENT, VALUES, callback);
  };
     

@@ -7,8 +7,8 @@ const model = require('../models/challengesModel.js');
 
 // Middleware function to check if body contains all required feilds
 module.exports.validateChallengeData = (req, res, next) => {
-    if (req.body.user_id === undefined || req.body.challenge === undefined || req.body.skillpoints === undefined) {
-        return res.status(400).send({ message: "Missing required fields: user_id, challenge, and skillpoints are mandatory" });
+    if ( req.body.challenge === undefined || req.body.skillpoints === undefined) {
+        return res.status(400).send({ message: "Missing required fields: challenge and skillpoints are mandatory" });
     };
     next();
 };
@@ -17,7 +17,7 @@ module.exports.validateChallengeData = (req, res, next) => {
 module.exports.insertNewChallenge = (req, res, next) => {
     const data = {
         challenge: req.body.challenge,
-        creator_id: req.body.user_id,
+        creator_id: res.locals.userId,
         skillpoints: req.body.skillpoints, 
     };
     
@@ -93,7 +93,7 @@ module.exports.validateCreator = (req, res, next) => {
             return res.status(500).json({ error: "Internal Server Error" });
         }
 
-        if (results[0].creator_id != req.body.user_id) {
+        if (results[0].creator_id != res.locals.userId) {
             return res.status(403).json({ message: "Creator did not make this challenge." });
         }
 
@@ -106,7 +106,7 @@ module.exports.validateCreator = (req, res, next) => {
 // Function to update fitnessChallenge table and display results
 module.exports.updateChallengeById = (req, res, next) => {
     const data = {
-        user_id: req.body.user_id,
+        user_id: res.locals.userId,
         challenge: req.body.challenge,
         skillpoints: req.body.skillpoints,
         challenge_id: req.params.challenge_id
@@ -121,7 +121,7 @@ module.exports.updateChallengeById = (req, res, next) => {
         const response = {
             challenge_id: req.params.challenge_id,
             challenge: req.body.challenge,
-            creator_id: req.body.user_id,
+            creator_id: res.locals.userId,
             skillpoints: req.body.skillpoints
         };
 
@@ -159,7 +159,7 @@ module.exports.deleteChallengeById = (req, res, next) => {
 // Middleware function to check if User_id exists
 module.exports.validateUserId = (req, res, next) => {
     const data = {
-        user_id: req.body.user_id
+        user_id: res.locals.userId
     };
 
     const callback = (error, results, fields) => {
@@ -189,7 +189,7 @@ module.exports.validateChallengePointData = (req, res, next) => {
 module.exports.retreiveSkillpoints = (req, res, next) => {
     const data = {
         challenge_id: req.params.challenge_id,
-        user_id: req.body.user_id,
+        user_id: res.locals.userId,
     };
 
     const callback = (error, results) => {
@@ -216,7 +216,7 @@ module.exports.addSkillpoints = (req, res, next) => {
 
     const data = {
         skillpoints: points,
-        user_id: req.body.user_id,
+        user_id: res.locals.userId,
     };
 
     const callback = (error) => {
@@ -236,7 +236,7 @@ module.exports.insertCompletionStatus = (req, res) => {
     
     const data = {
         challenge_id: req.params.challenge_id,
-        user_id: req.body.user_id,
+        user_id: res.locals.userId,
         completed: req.body.completed,
         creation_date: req.body.creation_date,
         notes: req.body.notes,
@@ -278,4 +278,43 @@ module.exports.retreiveUsersByChallengeId = (req, res, next) => {
     };
 
     model.retreiveUsersByChallengeId(data, callback);  
+};
+
+
+module.exports.retreiveChallengesByUserId = (req, res, next) => {
+    const data = { creator_id: res.locals.userId };  
+    const callback = (error, results, fields) => {
+        if (error) {
+            console.error("Error retreiveAllUsers:", error);
+            return res.status(500).json({ error: "Internal Server Error" });
+        };
+        if(!results.length) {
+            return res.status(404).json({message: "You have not created any challenges"}); 
+        };
+
+        res.status(200).json(results); 
+
+    };
+
+    model.retreiveChallengesByUserId(data, callback);  
+};
+
+
+
+module.exports.retreiveAttemptedChallenges = (req, res, next) => {
+    const data = { user_id: res.locals.userId };  
+    const callback = (error, results, fields) => {
+        if (error) {
+            console.error("Error retreiveAttemptedChallenges:", error);
+            return res.status(500).json({ error: "Internal Server Error" });
+        };
+        if(!results.length) {
+            return res.status(404).json({message: "You have not attempted any challenges"}); 
+        };
+
+        res.status(200).json(results); 
+
+    };
+
+    model.retreiveAttemptedChallenges(data, callback);  
 };
