@@ -24,6 +24,10 @@ router.use("/register", registerRoutes);
 const loginRoutes = require('./loginRoutes');
 router.use("/login", loginRoutes);
 
+const reviewRoutes = require('./reviewRoutes');
+router.use("/review", reviewRoutes);
+
+
 
 
 module.exports = router;

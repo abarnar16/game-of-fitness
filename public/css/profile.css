@@ -6,39 +6,73 @@
 
   
   body  {
-    /* background: url(../images/profile_bg.jpg); */
+    background: linear-gradient(to top, rgba(58, 24, 0, 0.702), rgba(46, 0, 0, 0.616)), 
+            url(../images/profile_fire.png);
+    background-size: cover;
     background-color: black;
-    background-size: cover; /* Ensures the background image covers the entire container */
+ /* Ensures the background image covers the entire container */
     background-position: center; /* Centers the background image */
     background-repeat: no-repeat;
-
-
 }
-
 
 .profile-sect{
     margin-top: 20px;
     margin-bottom: 0px;
 
 }
+
+.profile-body{
+    background-color: rgba(0, 0, 0, 0.517);
+    background-size: cover; /* Ensures the background image covers the entire container */
+    background-position: center; /* Centers the background image */
+    background-repeat: no-repeat;
+
+}
+@font-face {
+    font-family: 'GameOfThrones';
+    src: url('../fonts/Game of Thrones.ttf') format('truetype'); /* Use '/' at the beginning */
+}
+
 .title{
-    font-family: 'Jacquard 24', 'Press Start 2P', 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    color: rgb(59, 22, 0);
-    font-size: 90px;
-    -webkit-text-stroke: 1px rgb(59, 22, 0);
-    text-shadow: 2px 2px 2px rgb(255, 224, 122), 1px -5px 3px rgb(219, 115, 71);
+    font-family: 'GameOfThrones', 'Press Start 2P', 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: rgb(153, 153, 153);
+    font-size: 70px;
+    -webkit-text-stroke: 1px rgb(56, 56, 56);
+    text-shadow: 2px 2px 2px rgb(96, 96, 96), 1px -5px 3px rgb(219, 115, 71);
     text-align: center;
 }
 
+.titlediv {
+    position: relative; /* Set position of parent to relative */
+}
+
+@keyframes floatUpDown {
+    0% { transform: translateY(0) rotate(340deg); } /* Default position */
+    50% { transform: translateY(-15px) rotate(340deg); } /* Moves up */
+    100% { transform: translateY(0) rotate(340deg); } /* Moves back to start */
+}
+
+.light {
+    position: absolute;
+    top: -30px; /* Adjust to move it higher */
+    right: 0px;
+    z-index: 10;
+    animation: floatUpDown 2s infinite ease-in-out; /* Continuous floating effect */
+}
+
+.light img {
+    width: 400px; /* Adjust the size of the flag image */
+    height: auto;
+}
 
 .profile-body{
     padding: 10px;
-    font-family: 'Jacquard 24', 'Press Start 2P', sans-serif;
     position: relative;
-
+    border-radius: 30px;
 }
 
 .profile-text{
+    font-family: 'GameOfThrones', 'Trebuchet MS', sans-serif;
     color: wheat;
     font-size: 30px;
     border-radius: 50px;
@@ -46,13 +80,36 @@
     text-shadow: 2px 2px 2px rgb(235, 78, 0), 2px -5px 6px rgb(76, 149, 3);
 }
 
-.profile-img img{
+.profile-img img {
     width: 350px;
     height: 350px;
     border-radius: 50%;
     object-fit: cover;
-    box-shadow: 2px -5px 15px rgb(0, 128, 92);
+    box-shadow: 2px -5px 15px rgb(255, 0, 0);
+    animation: shadowPulse 1.5s infinite alternate; /* Constant animation */
 }
+
+/* Keyframes to animate the shadow */
+@keyframes shadowPulse {
+    0% {
+        box-shadow: 2px -5px 45px rgb(255, 0, 0);
+    }
+    25% {
+        box-shadow: 2px -5px 45px rgb(255, 128, 0); /* Transition to an orange shadow */
+    }
+    50% {
+        box-shadow: 2px -5px 45px rgb(255, 213, 0); /* Larger, yellow shadow */
+    }
+    75% {
+        box-shadow: 2px -5px 45px rgb(255, 123, 0); /* Transition to green */
+    }
+    100% {
+        box-shadow: 2px -5px 45px rgb(226, 0, 0); /* Original blue shadow */
+    }
+}
+
+
+
 
 /* .id, .email, .name{
 } */
@@ -67,22 +124,47 @@
 } */
 
 .name{
-    font-size: 100px;
-    color: rgb(199, 255, 242);
-    -webkit-text-stroke: 2px rgb(199, 255, 242);
+    font-size: 60px;
+    color: rgb(0, 0, 0);
+    -webkit-text-stroke: 2px rgb(255, 140, 0);
+    font-family: 'GameofThrones','Press Start 2P','Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 
 
 } 
 
-
+/* 
 #logoutButton{
     background-color: rgb(118, 54, 17);
     border-radius: 20px;
+} */
+ 
+.btn {
+    filter: drop-shadow(2px 2px 8px rgb(35, 0, 0)); /* Apply drop shadow */
+    color: rgb(36, 1, 1);
+    text-shadow: 0px 0px 3px rgb(255, 255, 0);
+    font-size: 20px;
+    -webkit-text-stroke: 0.7px rgb(0, 0, 0);
+    font-family: 'GameofThrones','Press Start 2P','Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    background: url(../images/sword.png.crdownload);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: transform 0.2s ease-in-out; /* Smooth transition */
+}
+
+.btn:hover {
+    transform: scale(1.1); /* Slightly increases the button size */
+}
+
+#Edit, #challenges, #logoutButton{
+    font-size: 14px;
 }
 
 
-.btn{
-    background-color: brown;
+
+
+/* .btn{
+
     color: rgb(255, 245, 218);
     text-shadow: 2px 2px 5px rgb(0, 0, 0);
     border-radius: 500px;
@@ -92,10 +174,21 @@
     font-style: normal;
     padding: 8px;
     text-align: center;
-}
+    border: none;
+} */
+
+/* .edit{
+    background-image: url(../images/egg_1.png.crdownload);
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat;
+    width: 127px;
+    height: 180px;
+
+} */
 
 
-.pf-btn{
+/* .pf-btn{
     background-color: brown;
     color: rgb(255, 226, 148);
     text-shadow: 2px 2px 5px rgb(82, 31, 2);
@@ -111,10 +204,76 @@
     margin: 20px;
     box-shadow: 2px 2px 12px rgb(235, 78, 0), 2px -5px 16px rgb(76, 149, 3);
 
-}
+} */
 
 /* .pf-btn:hover{
     background-color: blue;
 } */
+
+/*Modal */
+
+
+/* Custom modal styling */
+.modal-content {
+    text-shadow: 2px 3px 1px black;
+    font-family:  'Jacquard 24', sans-serif;
+    background-color: #230000; /* Dark theme background */
+    color: #ffffff; /* White text */
+    border-radius: 10px;
+    font-size: 30px;
+    border: 1px solid #975300;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Header styling */
+.modal-header {
+
+    font-family: 'GameofThrones','Press Start 2P','Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    background-color: #1b0000; /* Darker header */
+    color: white;
+    text-shadow: 0px 2px 3px orange;
+    border-bottom: 1px solid #8a5c00;
+}
+
+.modal-title {
+    font-weight: bold;
+    font-size: 1.25rem;
+}
+
+/* Close button customization */
+.btn-close {
+    filter: invert(1);
+    opacity: 0.8;
+}
+
+.btn-close:hover {
+    opacity: 1;
+}
+
+/* Body styling */
+.modal-body {
+    padding: 20px;
+}
+
+/* Form input fields */
+.form-control {
+    background-color: #420000;
+    color: rgb(255, 255, 255);
+    border: 1px solid #000000;
+}
+
+.form-control:focus {
+    background-color: #ffbf92;
+    border-color: #240000;
+    box-shadow: none;
+}
+
+
+/* Adjust modal size on smaller screens */
+@media (max-width: 576px) {
+    .modal-dialog {
+        max-width: 90%;
+    }
+}
 
 

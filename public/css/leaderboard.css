@@ -1,123 +1,148 @@
 #leaderboard{
-    background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.702), rgba(0, 0, 0, 0)), url("../images/leaderboard_bg.jpg");
-    /* background-color: rgb(255, 227, 192); */
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.702), rgba(0, 0, 0, 0)), url("../images/leaderboard_bg.png");
+  /* background-color: rgb(255, 227, 192); */
+}
+@font-face {
+  font-family: 'GameOfThrones';
+  src: url('../fonts/Game of Thrones.ttf') format('truetype'); /* Use '/' at the beginning */
 }
 
 .ranks_btn{
-    font-family: 'Jacquard 24', 'Press Start 2P', 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    background-color: rgb(0, 0, 0);
-    color: orange;
-    font-size: 20px;
-    text-decoration: none;
-    cursor: pointer;
-    border-radius: 20px;
-    padding: 18px;
-    box-shadow: 0px 0px 5px rgb(255, 187, 0), 0px -5px 5px rgb(49, 2, 2);
+  font-family: 'GameOfThrones', 'Jacquard 24', 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  background-color: rgb(0, 0, 0);
+  color: orange;
+  font-size: 20px;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0px 0px 5px rgb(255, 187, 0), 0px -5px 5px rgb(49, 2, 2);
 }
 
-.title{
-    font-family: 'Jacquard 24', 'Press Start 2P', 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    color: rgb(59, 22, 0);
-    font-size: 80px;
-    border-radius: 50px;
-    -webkit-text-stroke: 1px rgb(59, 22, 0);
-    text-shadow: 2px 2px 2px rgb(159, 74, 0), 2px 2px 2px rgb(59, 18, 0);
+.title {
+  font-family: 'GameOfThrones';
+  color: rgb(255, 227, 211);
+  font-size: clamp(30px, 5vw, 60px); /* Min: 30px, Preferred: 5vw, Max: 60px */
+  margin-bottom: 20px;
+  border-radius: 50px;
+  -webkit-text-stroke: 1px rgb(59, 22, 0);
+  text-shadow: 2px 2px 2px rgb(159, 74, 0), 2px 2px 2px rgb(59, 18, 0);
 }
+
 
 .leaderboard-card {
-    background: linear-gradient(to bottom, rgb(104, 47, 26), rgb(41, 19, 3));
-    border-radius: 20px;
-    padding: 10px;
-    font-family: 'Jacquard 24', 'Press Start 2P', sans-serif;
-    box-shadow: 2px 2px 30px rgb(68, 23, 5);
-    position: relative;
+  background: linear-gradient(to bottom, rgb(52, 66, 49), rgb(25, 34, 25));
+  border-radius: 20px;
+  padding: 10px;
+  font-family: 'GameOfThrones', 'Jacquard 24', sans-serif;
+  font-size: 20px;
+  box-shadow: 2px 2px 30px rgb(68, 23, 5);
+  position: relative;
+  transition: transform 0.3s ease-in-out;
 
-  }
-  
-  .profile-img {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    object-fit: cover;
-    box-shadow: 2px 2px 10px rgb(80, 0, 155);
+
 }
-  
-  .name {
-    font-size: 35px;
-    color: rgb(79, 0, 0);
-    -webkit-text-stroke: 0.1px rgb(79, 0, 0);
-    text-shadow: 2px 2px 3px gold;
-  }
-  
-  .corner-rank {
-    position: absolute; /* Allows precise placement */
-    top: 10px; /* Adjusts distance from the top */
-    left: 10px; /* Adjusts distance from the left */
-    background: rgb(0, 0, 0); /* Highlight for visibility */
-    color: rgb(255, 255, 255);
-    font-weight: bold;
-    box-shadow: 2px 2px 5px rgb(64, 1, 1);
-    font-size: 24px;
-    padding: 5px 15px;
-    border-radius: 50%; /* Optional: Makes it circular */
-    z-index: 10; /* Ensures it stays above other elements */
-  }
 
-  #points{
-    background-color: rgba(255, 213, 0, 0.432);
-    border-radius: 50px;
-    color: rgb(82, 0, 0);
-    -webkit-text-stroke: 0.1px rgb(82, 0, 0);;
-    text-shadow: 2px 2px 3px rgb(255, 0, 0);
-    font-size: 45px;
-  }
-  
-  .house-flag {
-    position: absolute;
-    top: -5px;
-    right: -48px;
-    z-index: 10;
-  }
-  
-  .house-flag img {
-    width: 150px; /* Adjust the size of the flag as needed */
-    height: auto;
-    filter: drop-shadow(2px 2px 3px rgb(0, 0, 0)); /* Apply drop shadow */
 
-  }
 
-  .house-flag img:hover {
-   
-    filter: drop-shadow(0px 0px 13px rgb(131, 66, 0)); /* Apply drop shadow */
 
-  }
-  .stat {
-    font-size: 40px;
-    color: rgb(255, 255, 255);
-    -webkit-text-stroke: 0.1px rgb(255, 255, 255);
-    text-shadow: 2px 2px 3px rgb(255, 68, 0);
-  }
+
+
+.profile-img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 2px 2px 10px rgb(80, 0, 155);
+}
+
+.name {
+  font-size: 25px;
+  color: rgb(79, 0, 0);
+  -webkit-text-stroke: 0.1px rgb(79, 0, 0);
+  text-shadow: 2px 2px 3px gold;
+}
+
+.corner-rank {
+  position: absolute; /* Allows precise placement */
+  top: 10px; /* Adjusts distance from the top */
+  left: 10px; /* Adjusts distance from the left */
+  background: rgb(0, 0, 0); /* Highlight for visibility */
+  color: rgb(255, 255, 255);
+  font-weight: bold;
+  box-shadow: 2px 2px 5px rgb(64, 1, 1);
+  font-size: 24px;
+  padding: 5px 15px;
+  border-radius: 50%; /* Optional: Makes it circular */
+  z-index: 10; /* Ensures it stays above other elements */
+}
+
+#points{
+  font-family: 'GameOfThrones', 'Jacquard 24', sans-serif;
+
   
-  .label {
-    font-size: 30px;
-    color: rgb(0, 0, 0);
-    -webkit-text-stroke: 0.3px rgb(0, 0, 0);
-    text-shadow: 2px 2px 3px rgb(255, 119, 0);
-  }
-  
+  background-color: rgba(255, 213, 0, 0.432);
+  border-radius: 50px;
+  color: rgb(82, 0, 0);
+  -webkit-text-stroke: 0.1px rgb(82, 0, 0);;
+  text-shadow: 2px 2px 3px rgb(255, 0, 0);
+  font-size: 45px;
+}
+
+.house-flag {
+  position: absolute;
+  top: -5px;
+  right: -48px;
+  z-index: 10;
+}
+
+.house-flag img {
+  width: 150px; /* Adjust the size of the flag as needed */
+  height: auto;
+  filter: drop-shadow(2px 2px 3px rgb(0, 0, 0)); /* Apply drop shadow */
+
+}
+
+.house-flag img:hover {
+ 
+  filter: drop-shadow(0px 0px 13px rgb(131, 66, 0)); /* Apply drop shadow */
+
+}
+.stat {
+  font-family: 'GameOfThrones', 'Jacquard 24', sans-serif;
+  font-size: 25px;
+  color: rgb(255, 255, 255);
+  -webkit-text-stroke: 0.1px rgb(255, 255, 255);
+  text-shadow: 2px 2px 3px rgb(255, 68, 0);
+
+}
+
+.label {
+  font-size: 25px;
+  color: rgb(0, 0, 0);
+  -webkit-text-stroke: 0.3px rgb(0, 0, 0);
+  text-shadow: 2px 2px 3px rgb(255, 119, 0);
+}
+
 
 #card1{
-    background: linear-gradient(to bottom, rgb(159, 139, 52), rgb(90, 69, 5));
-    box-shadow: 2px 2px 20px rgb(255, 232, 174);
+  background: linear-gradient(to bottom, rgb(159, 123, 52), rgb(78, 52, 0));
+  box-shadow: 2px 2px 20px rgb(255, 232, 174);
 }
 
 #card2{
-    background: linear-gradient(to bottom, rgb(192, 192, 192), rgb(65, 64, 64));
-    box-shadow: 2px 2px 20px rgb(255, 230, 230);
+  background: linear-gradient(to bottom, rgb(122, 122, 122), rgb(41, 41, 41));
+  box-shadow: 2px 2px 20px rgb(255, 230, 230);
 
 }
 #card3{
-    background: linear-gradient(to bottom, rgb(162, 107, 51), rgb(82, 36, 4));
-    box-shadow: 2px 2px 20px rgb(255, 180, 119);
+  background: linear-gradient(to bottom, rgb(102, 63, 24), rgb(59, 25, 1));
+  box-shadow: 2px 2px 20px rgb(255, 180, 119);
 
+}
+
+
+.leaderboard-card:hover, #card1:hover, #card2:hover, #card3:hover {
+  transform: scale(1.02);
+  box-shadow: 3px 3px 20px rgba(255, 200, 152, 0.7);
 }

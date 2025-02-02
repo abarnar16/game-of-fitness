@@ -65,6 +65,10 @@
           <div class="collapse navbar-collapse" id="navbarNav">
             <!-- ms-auto: margin-left: auto -->
             <ul class="navbar-nav ms-auto">
+              
+              <li class="nav-item">
+                <a id="GameBtn" href="/userCharacter.html" class="nav-link">Play Game!</a>
+              </li>
               <li class="nav-item">
                 <a id="RegisterButton" href="/register.html" class="nav-link">Register Now!</a>
               </li>
@@ -77,11 +81,30 @@
   
     <main>
     <section id="challenges" data-role="image" class=" min-vh-100 text-center">
-      <div class="container">
-          <div class="col-12">
+      <div class="container position-relative">
+        <div class="col-12">
             <h1 class="title text-center">Challenges</h1>
-          </div>
-          <button id="createChallenge"> <a href="createChallenge.html">Create Challenge!</a></button>
+        </div>
+    
+        <button id="createChallenge">
+            <a href="createChallenge.html">Create Challenge!</a>
+        </button>
+    
+        <!-- Responsive Dropdown Menu -->
+        <div class="dropdown">
+            <button class="btn dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+                Menu
+            </button>
+            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                <li><a class="dropdown-item" href="challenges.html">All Challenges</a></li>
+                <li><a class="dropdown-item" href="userChallenges.html">Your Challenges</a></li>
+                <li><a class="dropdown-item" href="attemptedChallenges.html">Attempted Challenges</a></li>
+
+            </ul>
+        </div>
+    </div>
+    
+    
           <div class="modal fade" id="addChallengeModal" tabindex="-1" aria-labelledby="addChallengeModalLabel" aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content">
@@ -110,9 +133,24 @@
       </div>
       <div class="container">
         <div id="challengeList" class="row"></div>
-
+<!-- Review Modal -->
+<div class="modal fade" id="viewReviewsModal" tabindex="-1" aria-labelledby="viewReviewsModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title" id="viewReviewsModalLabel">Challenge Reviews</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+              <div id="reviewsContainer">
+                  <p class="text-center">Loading reviews...</p>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>
         <!-- Notes Modal -->
-<div class="modal fade" id="notesModal" tabindex="-1" aria-labelledby="notesModalLabel" aria-hidden="true">
+<!-- <div class="modal fade" id="notesModal" tabindex="-1" aria-labelledby="notesModalLabel" aria-hidden="true">
   <div class="modal-dialog">
       <div class="modal-content">
           <div class="modal-header">
@@ -128,7 +166,7 @@
           </div>
       </div>
   </div>
-</div>
+</div> -->
 
       </div>
     </section>

@@ -44,5 +44,4 @@ router.get('/:challenge_id', controller.retreiveUsersByChallengeId);
 
 
 
-
 module.exports = router;

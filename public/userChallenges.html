@@ -65,6 +65,11 @@
           <div class="collapse navbar-collapse" id="navbarNav">
             <!-- ms-auto: margin-left: auto -->
             <ul class="navbar-nav ms-auto">
+                
+              <li class="nav-item">
+                <a id="GameBtn" href="/userCharacter.html" class="nav-link">Play Game!</a>
+              </li>
+
               <li class="nav-item">
                 <a id="RegisterButton" href="/register.html" class="nav-link">Register Now!</a>
               </li>
@@ -77,10 +82,23 @@
   
     <main>
     <section id="challenges" data-role="image" class=" min-vh-100 text-center">
-      <div class="container">
-          <div class="col-12">
+        <div class="container position-relative">
             <h1 class="title text-center">Your Challenges</h1>
-      </div>
+        
+            <!-- Dropdown beside the top-right corner -->
+            <div class="dropdown">
+                <button class="btn dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+                    Menu
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                    <li><a class="dropdown-item" href="challenges.html">All Challenges</a></li>
+                    <li><a class="dropdown-item" href="userChallenges.html">Your Challenges</a></li>
+                    <li><a class="dropdown-item" href="attemptedChallenges.html">Attempted Challenges</a></li>
+
+                </ul>
+            </div>
+        </div>
+        
       <div class="container">
         <div id="challengeList" class="row"></div>
         <!-- Bootstrap Modal -->
@@ -107,13 +125,7 @@
               </div>
             </div>
         </div>
-        <div class="col-12">
-            <h1 class="title text-center">Attempted Challenges</h1>
-      </div>
-        <div id="attemptList" class="row"></div>
-
-        
-        
+    
   
       </div>
     </section>

@@ -9,6 +9,8 @@ DROP TABLE IF EXISTS UserCompletion;
 DROP TABLE IF EXISTS Characters;
 DROP TABLE IF EXISTS Artifact;
 DROP TABLE IF EXISTS Quest;
+DROP TABLE IF EXISTS ChallengeReviews;
+
 
 
 
@@ -81,6 +83,15 @@ CREATE TABLE UserQuest (
     FOREIGN KEY (character_id) REFERENCES Characters(character_id),
     FOREIGN KEY (quest_id) REFERENCES Quest(quest_id)
 );
+
+CREATE TABLE ChallengeReviews (
+    review_id INT AUTO_INCREMENT PRIMARY KEY,
+    challenge_id INT NOT NULL,
+    user_id INT NOT NULL,
+    review TEXT NOT NULL,
+    stars INT CHECK (stars BETWEEN 1 AND 5)
+);
+
 
 
 INSERT INTO FitnessChallenge (creator_id, challenge, skillpoints) VALUES 

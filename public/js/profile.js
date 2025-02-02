@@ -16,11 +16,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const user = responseData[0];
         const displayItem = document.createElement("div");
-        displayItem.className = "col-12 p-3";
+        displayItem.className = "col-12 ";
         displayItem.innerHTML = `
-              <div class="profile-body row">
+              <div class="profile-body row p-5">
     <div class="profile-img col-lg-5 col-md-6">
-        <img src="./images/profile_${randomInt}.jpg" alt="${user.username}" class="img-fluid">
+        <img src="./images/profile_${randomInt}.jpg" alt="${user.username}" class="img-fluid profimg">
     </div>
     <div class="profile-text col-lg-7 col-md-6">
         <div class="name">${user.username}</div>
@@ -30,8 +30,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
         <!-- Button to go to getAllUsers.html -->
         <div class="mt-3">
-            <a href="getAllUsers.html" class="btn btn-primary w-100 w-md-auto">View All Users</a>
-        </div>
+    <a href="#" class="btn w-100 w-md-auto" id="usersBtn" data-bs-toggle="modal" data-bs-target="#userModal">
+        View All Users
+    </a>
+</div>
+
     </div>
 </div>
 
@@ -103,3 +106,6 @@ document.addEventListener("DOMContentLoaded", function () {
             }, "PUT", requestData, token);
         });
     });
+
+
+
