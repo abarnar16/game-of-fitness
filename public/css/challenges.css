@@ -179,9 +179,6 @@ main::after {
     box-shadow: 0px 0px 8px rgba(184, 134, 11, 0.8); 
 }
 
-
-
-
 /* Ensures the card actually flips */
 .flip .card-body:first-child {
     transform: rotateY(180deg);

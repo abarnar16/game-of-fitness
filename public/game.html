@@ -19,7 +19,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Jacquard+24&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/basics.css">
 <link href="css/navbar.css" rel="stylesheet" />
-<link rel="stylesheet" href="css/index.css">
+<link rel="stylesheet" href="css/userCharacters.css">
+<link rel="stylesheet" href="css/game.css">
+<!-- <link rel="stylesheet" href="css/artifacts.css"> -->
+
+
+
+
   </head>
   <body>
     <!--navbar-->
@@ -72,31 +78,103 @@
 
     <!-- main body -->
     <main>
+      <div class="container">
+        <div class="row">
+            <div class="char_img col-lg-5 col-md-6 col-sm-12"></div>
+            <div class="char_stats col-lg-7 col-md-6 col-sm-12 mt-4"></div>
+        </div>
 
-        <!--hero section-->
-        <section id="hero" data-role="image" class=" min-vh-100 d-flex align-items-center text-center">
-            <div class="container">
-              <div class="row">
-              <div class="col-lg-7 col-md-5 col-sm-12 m-auto">
-                
-                <h1 class="main-text">Start the Game Of Fitness</h1>
-                <h3 class="sub-text mt-5">Pick a button!</h3>
-                <div class="col-12 mb-2">
-                    <a id="artifactsBtn" class="btn btn-info w-100">Artifacts</a>
-                </div>
-                <div class="col-12 mb-2">
-                    <a id="questsBtn" class="btn btn-warning w-100">Quests</a>
-                </div>
-                <div class="col-12 mb-2">
-                    <a id="battleBtn" class="btn btn-danger w-100">Battle</a>
-                </div>
-                
+     
+
+        <!-- Sticky Game Menu (Now Placed Right Above the White Translucent Box) -->
+        <div class="game-menu-container mt-4">
+            <div class="game-menu">
+                <button class="menu-btn active" data-target="artifacts">ARTIFACTS</button>
+                <button class="menu-btn" data-target="quests">QUESTS</button>
+                <button class="menu-btn" data-target="battles">BATTLES</button>
             </div>
-              </div>
-      
+        </div>
+
+        <!-- White Translucent Box (This is where all artifacts are displayed) -->
+        <div class="artifact-display-box">
+            <div class="game-section active" id="artifacts">
+                <div class="row">
+                    <div class="game" id="game"></div>
+                </div>
             </div>
-      </section>
-      
+
+            <!-- Quests Page -->
+            <div class="game-section" id="quests">
+                <h2 class="text-center">Quests Coming Soon!</h2>
+            </div>
+
+            <!-- Battles Page -->
+            <div class="game-section" id="battles">
+                <h2 class="text-center">Battles Coming Soon!</h2>
+            </div>
+        </div>
+    </div>
+      <!-- Artifact Detail Modal -->
+<div class="modal fade" id="artifactModal" tabindex="-1" aria-labelledby="artifactModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title" id="modalArtifactTitle"></h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+              <div id="modalArtifactDescription"></div>
+          </div>
+          <div class="modal-footer">
+              <button type="button" class="btn btn-danger w-100" id="modalBuyBtn">Buy</button>
+          </div>
+      </div>
+  </div>
+</div>
+
+<div class="game-section" id="quests">
+  <h2 class="text-center">Available Quests</h2>
+</div>
+
+<!-- Quest Modal -->
+<div class="modal fade" id="questModal" tabindex="-1" aria-labelledby="modalQuestTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title" id="modalQuestTitle"></h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+              <div id="modalQuestDescription"></div>
+          </div>
+          <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+              <button type="button" class="btn btn-primary" id="modalStartBtn">START QUEST</button>
+          </div>
+      </div>
+  </div>
+</div>
+
+<!-- Battle Result Modal -->
+<div class="modal fade" id="battleModal" tabindex="-1" aria-labelledby="battleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title" id="battleModalLabel">Battle Result</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body text-center" id="battleModalBody">
+              <!-- Battle result will be inserted here dynamically -->
+          </div>
+          <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">OK</button>
+          </div>
+      </div>
+  </div>
+</div>
+
+
+
     </main>
 
     <footer>
@@ -125,6 +203,8 @@
 <script src="js/getCurrentURL.js" type="text/javascript"></script>
 <script src="js/userNavbarToggle.js" type="text/javascript"></script>
 <script src="js/game.js" type="text/javascript"></script>
+<script src="js/getAllArtifacts.js" type="text/javascript"></script>
+
 
 
   </body>

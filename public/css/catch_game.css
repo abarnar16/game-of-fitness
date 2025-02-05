@@ -1,0 +1,69 @@
+body{
+    background-color: black;
+}
+
+.game{
+    background-size: cover; /* Ensures the background image covers the entire container*/
+    background-position: center; /* Centers the background image */
+    background-repeat: no-repeat;
+    height: 600px;
+    width: 1100px;
+    position: relative;
+    border-radius: 25px;
+}
+
+.danger-line{
+    height: 15px;
+    position: absolute;
+    bottom: 0;
+    background-color: rgb(81, 0, 0);
+    border: 2px solid red;
+    width: 100%;
+}
+
+.basket{
+    width: 90px;
+    height: 90px;
+    background-image: url(../images/quests/baskets/basket_icon.png);
+    position: absolute;
+    bottom: 15px;
+    left: calc(50% - 35px);
+    filter: drop-shadow(0px 0px 10px rgb(45, 0, 0)); /* Apply drop shadow */
+
+}
+
+.prize{
+    position: absolute;
+    background: url(../images/prize-icon.png);
+    background-size: cover; /* Ensures the background image covers the entire container*/
+    background-position: center; /* Centers the background image */
+    background-repeat: no-repeat;
+    width: 40px;
+    height: 30px;
+    filter: drop-shadow(0px 0px 20px rgb(255, 225, 0)); /* Apply drop shadow */
+}
+
+.title{
+    font-family: Gameofthrones;
+    color: aliceblue;
+}
+
+@font-face {
+    font-family: 'GameOfThrones';
+    src: url('../fonts/Game of Thrones.ttf') format('truetype'); /* Use '/' at the beginning */
+  }
+
+#startGameBtn{
+    color: rgb(255, 208, 0);
+    border-radius: 50px;
+    width: 120px;
+    padding: 20px;
+    background-color: rgb(39, 0, 0);
+    border: 2px solid;
+    font-family: "Gameofthrones";
+}
+
+#startGameBtn:hover{
+    color: rgb(226, 79, 79);
+    background-color: rgb(255, 210, 238);
+}

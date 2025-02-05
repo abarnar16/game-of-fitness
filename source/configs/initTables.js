@@ -60,8 +60,10 @@ CREATE TABLE Quest (
     name TEXT NOT NULL,
     description TEXT NOT NULL,
     required_skillpoints INT NOT NULL,
-    reward_points INT NOT NULL
+    reward_points INT NOT NULL,
+    level INT NOT NULL CHECK (level > 0) -- Ensures level is always positive
 );
+
 
 CREATE TABLE UserArtifact (
     user_artifact_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -102,16 +104,16 @@ INSERT INTO FitnessChallenge (creator_id, challenge, skillpoints) VALUES
 (2, 'Perform 100 push-ups in one session', 75);
 
 INSERT INTO Characters (user_id, name, level, house, experience_points) VALUES 
-(1, 'Arya Stark', 3, 'Stark', 250),
-(1, 'Jon Snow', 5, 'Stark', 500),
-(2, 'Daenerys Targaryen', 6, 'Targaryen', 750),
-(3, 'Tyrion Lannister', 4, 'Lannister', 300),
-(3, 'Brienne of Tarth', 3, 'Tarth', 200),
-(4, 'Jaime Lannister', 4, 'Lannister', 400),
-(4, 'Sandor Clegane', 5, 'Clegane', 450),
-(5, 'Sansa Stark', 2, 'Stark', 150),
-(5, 'Cersei Lannister', 6, 'Lannister', 600),
-(6, 'Bran Stark', 7, 'Stark', 800);
+(1, 'Arya Stark', 1, 'Stark', 100),
+(1, 'Jon Snow', 1, 'Stark', 100),
+(2, 'Daenerys Targaryen', 1, 'Targaryen', 100),
+(3, 'Tyrion Lannister', 1, 'Lannister', 100),
+(3, 'Brienne of Tarth', 1, 'Tarth', 100),
+(4, 'Jaime Lannister', 1, 'Lannister', 100),
+(4, 'Sandor Clegane', 1, 'Clegane', 100),
+(5, 'Sansa Stark', 1, 'Stark', 100),
+(5, 'Cersei Lannister', 1, 'Lannister', 100),
+(6, 'Bran Stark', 1, 'Stark', 100);
 
 
 INSERT INTO Artifact (name, description, rarity, power) VALUES 
@@ -126,17 +128,14 @@ INSERT INTO Artifact (name, description, rarity, power) VALUES
 ('Crown of the Seven Kingdoms', 'The crown of a true ruler.', 'Legendary', 150),
 ('Raven Scroll', 'A scroll that carries secret messages.', 'Common', 30);
 
-INSERT INTO Quest (name, description, required_skillpoints, reward_points) VALUES 
-('Defend Winterfell', 'Protect the northern stronghold from invaders.', 200, 100),
-('Retrieve the Dragonglass', 'Collect dragonglass from Dragonstone.', 150, 75),
-('Escort the Caravan', 'Safely escort supplies to King’s Landing.', 100, 50),
-('Hunt the White Walkers', 'Eliminate a band of White Walkers.', 300, 150),
-('Spy on Rivals', 'Gather intelligence on rival houses.', 50, 30),
-('Rebuild the Wall', 'Help repair the Wall at Castle Black.', 250, 120),
-('Forge Alliances', 'Build alliances among noble houses.', 200, 100),
-('Rescue Hostages', 'Rescue hostages taken by the enemy.', 180, 90),
-('Tame a Dragon', 'Prove yourself worthy to tame a dragon.', 400, 200),
-('Conquer a Castle', 'Lead your forces to take over a castle.', 350, 175);
+INSERT INTO Quest (name, description, required_skillpoints, reward_points, level) VALUES 
+('Escort the Caravan', 'Safely escort supplies to King’s Landing.', 100, 50, 4),
+('Spy on Rivals', 'Gather intelligence on rival houses.', 50, 30, 6),
+('Retrieve the Dragonglass', 'Collect dragonglass from Dragonstone.', 150, 75, 8),
+('Forge Alliances', 'Build alliances among noble houses.', 200, 100, 10),
+('Rescue Hostages', 'Rescue hostages taken by the enemy.', 180, 90, 15);
+
+
 
 `;
 

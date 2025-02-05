@@ -1,84 +1,86 @@
+
+
 document.addEventListener("DOMContentLoaded", function () {
     const token = localStorage.getItem("token");
 
     const callback = (responseStatus, responseData) => {
-      console.log("responseStatus:", responseStatus);
-      console.log("responseData:", responseData);
-      const characterList = document.getElementById("characterList");
+        console.log("responseStatus:", responseStatus);
+        console.log("responseData:", responseData);
+        const characterList = document.getElementById("characterList");
 
-      if (!responseData || responseData.length === 0) {
-        const emptyMessage = document.createElement("div");
-        emptyMessage.className = "d-flex justify-content-center";
-        emptyMessage.innerHTML = `
-        <div class ="userChar-error text-center mt-3 col-8">
-          <h3>No characters found</h3>
-          <p>You currently don't own any characters.</p>
-          <a href="characters.html" class="btn btn-primary mt-2">
-            Create Characters
-          </a>
-          </div>
+        if (!responseData || responseData.length === 0) {
+            const emptyMessage = document.createElement("div");
+            emptyMessage.className = "d-flex justify-content-center";
+            emptyMessage.innerHTML = `
+                <div class="userChar-error text-center mt-3 col-8">
+                    <h3>No characters found</h3>
+                    <p>You currently don't own any characters.</p>
+                    <a href="characters.html" class="btn btn-primary mt-2">Create Characters</a>
+                </div>
+            `;
+            characterList.appendChild(emptyMessage);
+            return;
+        }
+
+        // Create the carousel structure
+        characterList.innerHTML = `
+            <div id="characterCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner"></div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#characterCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#characterCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
         `;
-        characterList.appendChild(emptyMessage);
-        return;
-      }
-  
 
-      responseData.forEach((character) => {
-        const displayItem = document.createElement("div");
-        displayItem.className =
-          "col-lg-3 col-md-4 col-sm-6 col-xs-12 p-3";
-        displayItem.innerHTML = `
-          <div class="card">
-              <div class="card-body" id = "card${character.character_id}" >
-              <span class="house-flag">
-  <a href="houseRanks.html">
-    <img src="./images/flag_${character.house}.png" alt="${character.house}">
-  </a>
-</span>
-              <img  src="./images/card_${character.name}.jpg" class="card-img">
-                 <div class="card-text">
-    Character id: ${character.character_id}<br>
-    Name: ${character.name}<br>
-    Level: ${character.level}<br>
-    House: ${character.house}<br>
-    Experience points: ${character.experience_points}<br>
+        const carouselInner = characterList.querySelector(".carousel-inner");
 
+        responseData.forEach((character, index) => {
+            const isActive = index === 0 ? "active" : "";
+            const carouselItem = document.createElement("div");
+            carouselItem.className = `carousel-item ${isActive}`;
+            carouselItem.innerHTML = `
+               <div class="container">
     <div class="container">
-    <div class="row justify-content-center text-center mt-3">
-        <div class="col-12  mb-2">
-            <button class="btn btn-primary w-100 editCharacterBtn" 
-    data-id="${character.character_id}" 
-    data-name="${character.name}" 
-    data-house="${character.house}">
-    Edit
-</button>
+    <div class="row align-items-center">
+      
 
+        <!-- Buttons (Left Side) -->
+        <div class="col-md-4 d-flex justify-content-center align-items-center mt-3">
+            <div class="d-grid">
+                <button class="btn circular-btn editCharacterBtn" data-id="${character.character_id}" data-name="${character.name}" data-house="${character.house}">Edit</button>
+                <button class="btn circular-btn levelUpBtn" data-id="${character.character_id}">Level-up!</button>
+                <a href="game.html?character_id=${character.character_id}" class="btn circular-btn">Select</a>
+            </div>
         </div>
-        <div class="col-12 mb-2">
-            <a href="characterStats.html?character_id=${character.character_id}" class="w-100 d-block">
-                <button class="btn btn-secondary w-100">View Stats</button>
-            </a>
-        </div>
-        <div class="col-12  mb-2">
-           <button class="btn btn-success w-100 levelUpBtn" data-id="${character.character_id}">Level-up!</button>
 
+        <!-- Character Image (Center) -->
+        <div class="col-md-4 text-center character-container">
+            <img src="../images/characters/caro_${character.name}.png" class="img character-image" alt="${character.name}">
         </div>
-        <div class="col-12 mb-2">
-    <a href="game.html?character_id=${character.character_id}" class="btn btn-success w-100">Start Game!</a>
-</div>
+
+        <!-- Character Stats (Right Side) -->
+        <div class="col-md-4 character-stats">
+            <h1 class="stat-text">${character.character_id}</h1>
+            <p class="stat-text character-name">${character.name}</p>
+            <p class="stat-text">Level: ${character.level}</p>
+            <p class="stat-text">House: ${character.house}</p>
+            <p class="stat-text">Points: ${character.experience_points}</p>
+        </div>
     </div>
 </div>
-
-</div>
-          </div>
-          </div>
-          `;
-        characterList.appendChild(displayItem);
-      });
+            `;
+            carouselInner.appendChild(carouselItem);
+        });
     };
-  
+
     fetchMethod(currentUrl + `/api/characters/id`, callback, "GET", null, token);
-  });
+});
+
 
 
 
@@ -249,3 +251,28 @@ document.addEventListener("DOMContentLoaded", function () {
         // Attach Submit Event to Form
         createCharacterForm.addEventListener("submit", createCharacter);
     });
+
+
+    
+    document.addEventListener("DOMContentLoaded", function () {
+        function createSnowflakes(num) {
+            for (let i = 0; i < num; i++) {
+                let snowflake = document.createElement("div");
+                snowflake.classList.add("snowflake");
+                snowflake.style.left = Math.random() * 100 + "vw"; // Random X position
+                snowflake.style.animationDuration = Math.random() * 3 + 2 + "s"; // Random falling speed
+                snowflake.style.opacity = Math.random(); // Random opacity
+                document.body.appendChild(snowflake);
+    
+                // Remove snowflake after animation ends
+                setTimeout(() => {
+                    snowflake.remove();
+                }, 5000);
+            }
+        }
+    
+        setInterval(() => {
+            createSnowflakes(5); // Generate 5 snowflakes every second
+        }, 1000);
+    });
+    

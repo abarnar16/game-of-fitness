@@ -5,30 +5,61 @@ document.addEventListener("DOMContentLoaded", function () {
   
       const characterList = document.getElementById("characterList");
       responseData.forEach((character) => {
-        const displayItem = document.createElement("div");
-        displayItem.className =
-          "col-lg-3 col-md-4 col-sm-6 col-xs-12 p-3";
-        displayItem.innerHTML = `
-          <div class="card">
-              <div class="card-body" id = "card${character.character_id}" >
-              <img  src="./images/card_${character.name}.jpg" class="card-img">
-                  <h5 class="card-title">${character.name}</h5>
-                  <p class="card-text">
-                      Character id: ${character.character_id}<br>
-                      Name: ${character.name}<br>
-                      Level: ${character.level} <br>
-                      House: ${character.house}<br>
-                  </p>
+        
+        characterList.innerHTML = `
+            <div id="characterCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner"></div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#characterCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#characterCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        `;
 
-                  <div class="col-12 mb-2">
-    <a class="btn btn-danger w-100 battleBtn" data-opponent-id="${character.character_id}">Battle this character!</a>
+        const carouselInner = characterList.querySelector(".carousel-inner");
+
+        responseData.forEach((character, index) => {
+            const isActive = index === 0 ? "active" : "";
+            const carouselItem = document.createElement("div");
+            carouselItem.className = `carousel-item ${isActive}`;
+            carouselItem.innerHTML = `
+               <div class="container">
+    <div class="container">
+    <div class="row align-items-center">
+      
+
+        <!-- Buttons (Left Side) -->
+        <div class="col-md-4 d-flex justify-content-center align-items-center mt-3">
+            <div class="d-grid">
+                <button class="btn circular-btn editCharacterBtn" data-id="${character.character_id}" data-name="${character.name}" data-house="${character.house}">Edit</button>
+                <a href="characterStats.html?character_id=${character.character_id}" class="btn circular-btn">View Stats</a>
+                <button class="btn circular-btn levelUpBtn" data-id="${character.character_id}">Level-up!</button>
+                <a href="game.html?character_id=${character.character_id}" class="btn circular-btn">Select</a>
+            </div>
+        </div>
+
+        <!-- Character Image (Center) -->
+        <div class="col-md-4 text-center character-container">
+            <img src="../images/characters/caro_${character.name}.png" class="img character-image" alt="${character.name}">
+        </div>
+
+        <!-- Character Stats (Right Side) -->
+        <div class="col-md-4 character-stats">
+            <h1 class="stat-text">${character.character_id}</h1>
+            <p class="stat-text character-name">${character.name}</p>
+            <p class="stat-text">Level: ${character.level}</p>
+            <p class="stat-text">House: ${character.house}</p>
+            <p class="stat-text">Points: ${character.experience_points}</p>
+        </div>
+    </div>
 </div>
-              </div>
-          </div>
-          `;
-        characterList.appendChild(displayItem);
-      });
-    };
+            `;
+            carouselInner.appendChild(carouselItem);
+        });
   
     fetchMethod(currentUrl + "/api/characters", callback);
   });
@@ -128,3 +159,5 @@ document.addEventListener("DOMContentLoaded", function () {
           document.getElementById("battleResult").innerHTML = "<p>No battle data found.</p>";
       }
   });
+    }
+});

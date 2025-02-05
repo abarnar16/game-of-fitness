@@ -54,9 +54,9 @@ module.exports.getQuests = (req, res, next) =>
             }
 
             // character not at minimum level 3 
-            if (chracterInfo[0].level < 3) {
+            if (chracterInfo[0].level < questInfo[0].level) {
                 return res.status(400).json({ 
-                    message: `The character's level is too low to start a quest. A minimum level of 3 is required. Current level : ${chracterInfo[0].level}` 
+                    message: `The character's level is too low to start a quest. A minimum level of ${questInfo[0].level} is required. Current level : ${chracterInfo[0].level}` 
                   });
                   
             }
