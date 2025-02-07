@@ -16,7 +16,7 @@ module.exports.getQuests = (callback) =>
 
 
 // ##############################################################
-//  POST /quests/start/:user_id/:character_id
+//  POST /quests/start/:character_id
 // ##############################################################
 
 // Checks if  quest_id exists, if character level is at a minimum level 3, if user has enough required skillpoints needed to start quest

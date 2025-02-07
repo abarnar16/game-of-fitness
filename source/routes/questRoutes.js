@@ -13,15 +13,19 @@ router.get('/', controller.getQuests);
 
 
 // ##############################################################
-//  POST /quests/start/:user_id/:character_id
+//  START A QUEST (POST /quests/start/:character_id)
+//  - Requires JWT token for authentication.
+//  - Validates if the character belongs to the user.
+//  - Checks if all required fields are present.
+//  - Ensures the quest and character exist before proceeding.
+//  - Checks if the user has enough skill points to start the quest.
+//  - Ensures the character is at minimum required level to participate.
+//  - If all checks pass:
+//      - Deducts required skill points from the user.
+//      - Adds reward points (experience) to the character.
+//      - Records quest details in the userQuest table.
+//      - Returns quest completion details upon success (Status 201).
 // ##############################################################
-// Character Id does not exist (Status 404)
-// User does not own character (Status 403)
-// Quest Id does not exist (Status 404)
-// Missing feilds (Status 400)
-// Does not have enough skillpoints needed to start quest (based on quest's required_skillpoints)(Status 400)
-// Character is not at a minimum level 3 (Status 400)
-// Subtracts skillpoints from user, adds reward_points (experience_points) to character, adds details to userQuest table and displays results (Status 201)
 router.post('/start/:character_id',jwtMiddleware.verifyToken, characterController.validateOwnership, controller.checkCredentials, controller.updatePoints, controller.questComplete, controller.displayQuest);
 
 

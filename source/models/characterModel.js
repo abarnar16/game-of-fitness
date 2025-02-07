@@ -16,7 +16,7 @@ module.exports.getCharacters = (callback) => {
 
 
 // ##############################################################
-//  POST /characters/:user_id
+//  POST /characters/
 // ##############################################################
 
 // Function to retreive User's skillpoints

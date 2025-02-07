@@ -6,28 +6,23 @@ const jwtMiddleware = require('../middlewares/jwtMiddleware');
 
 
 // ##############################################################
-//  QN 1) POST /users
-// ##############################################################
-router.post('/', controller.checkUsernameExistence ,controller.insertNewUser);
-
-
-// ##############################################################
-//  QN 1) GET /users/:user_id
+//  RETRIEVE ALL USERS (GET /users/all)
+//  - Retrieves a list of all users (No token required).
 // ##############################################################
 router.get('/all', controller.retrieveAllUsers);
 
+// ##############################################################
+//  RETRIEVE USER BY ID (GET /users)
+//  - Requires JWT token for authentication.
+//  - Fetches the currently authenticated user's details.
+// ##############################################################
+router.get('/', jwtMiddleware.verifyToken, controller.retreiveUserById);
 
-
-// // ##############################################################
-// //  QN 2) GET /users
-// // ##############################################################
-router.get('/',jwtMiddleware.verifyToken, controller.retreiveUserById);
-
-// // ##############################################################
-// //  QN 3) PUT /users/
-// // ##############################################################
-router.put('/', jwtMiddleware.verifyToken, controller.checkUsernameExistence,  controller.updateUserById);
-
-
+// ##############################################################
+//  UPDATE USER DETAILS (PUT /users)
+//  - Requires JWT token for authentication.
+//  - Checks if the username exists before updating user details.
+// ##############################################################
+router.put('/', jwtMiddleware.verifyToken, controller.checkUsernameExistence, controller.updateUserById);
 
 module.exports = router;

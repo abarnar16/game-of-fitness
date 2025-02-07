@@ -45,7 +45,7 @@ module.exports.retreiveUserById = (callback) => {
 };
 
 // ##############################################################
-//  QN 3) PUT /users/{user_id}
+//  QN 3) PUT /users/
 // ##############################################################
 
 // Function to check if user_id exists

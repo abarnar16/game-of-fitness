@@ -16,10 +16,8 @@ router.use("/artifacts", artifactRoutes);
 const questRoutes = require('./questRoutes');
 router.use("/quests", questRoutes);
 
-
 const registerRoutes = require('./registerRoutes');
 router.use("/register", registerRoutes);
-
 
 const loginRoutes = require('./loginRoutes');
 router.use("/login", loginRoutes);
