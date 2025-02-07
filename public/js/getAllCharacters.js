@@ -1,11 +1,12 @@
 document.addEventListener("DOMContentLoaded", function () {
+    const urlParams = new URLSearchParams(window.location.search);
+    const excludedCharacterId = urlParams.get("character_id");
+
     const callback = (responseStatus, responseData) => {
-      console.log("responseStatus:", responseStatus);
-      console.log("responseData:", responseData);
-  
-      const characterList = document.getElementById("characterList");
-      responseData.forEach((character) => {
-        
+        console.log("responseStatus:", responseStatus);
+        console.log("responseData:", responseData);
+
+        const characterList = document.getElementById("characterList");
         characterList.innerHTML = `
             <div id="characterCarousel" class="carousel slide" data-bs-ride="carousel">
                 <div class="carousel-inner"></div>
@@ -21,48 +22,47 @@ document.addEventListener("DOMContentLoaded", function () {
         `;
 
         const carouselInner = characterList.querySelector(".carousel-inner");
-
-        responseData.forEach((character, index) => {
+        
+        const filteredCharacters = responseData.filter(character => character.character_id !== excludedCharacterId);
+        
+        filteredCharacters.forEach((character, index) => {
             const isActive = index === 0 ? "active" : "";
             const carouselItem = document.createElement("div");
             carouselItem.className = `carousel-item ${isActive}`;
             carouselItem.innerHTML = `
-               <div class="container">
-    <div class="container">
-    <div class="row align-items-center">
-      
-
-        <!-- Buttons (Left Side) -->
-        <div class="col-md-4 d-flex justify-content-center align-items-center mt-3">
-            <div class="d-grid">
-                <button class="btn circular-btn editCharacterBtn" data-id="${character.character_id}" data-name="${character.name}" data-house="${character.house}">Edit</button>
-                <a href="characterStats.html?character_id=${character.character_id}" class="btn circular-btn">View Stats</a>
-                <button class="btn circular-btn levelUpBtn" data-id="${character.character_id}">Level-up!</button>
-                <a href="game.html?character_id=${character.character_id}" class="btn circular-btn">Select</a>
-            </div>
-        </div>
-
-        <!-- Character Image (Center) -->
-        <div class="col-md-4 text-center character-container">
-            <img src="../images/characters/caro_${character.name}.png" class="img character-image" alt="${character.name}">
-        </div>
-
-        <!-- Character Stats (Right Side) -->
-        <div class="col-md-4 character-stats">
-            <h1 class="stat-text">${character.character_id}</h1>
-            <p class="stat-text character-name">${character.name}</p>
-            <p class="stat-text">Level: ${character.level}</p>
-            <p class="stat-text">House: ${character.house}</p>
-            <p class="stat-text">Points: ${character.experience_points}</p>
-        </div>
-    </div>
-</div>
+                <div class="container">
+                    <div class="row align-items-center">
+                        <!-- Buttons (Left Side) -->
+                        <div class="col-md-4 d-flex justify-content-center align-items-center mt-3">
+                            <div class="d-grid">
+                                <button class="btn circular-btn editCharacterBtn" data-id="${character.character_id}" data-name="${character.name}" data-house="${character.house}">Edit</button>
+                                <a href="characterStats.html?character_id=${character.character_id}" class="btn circular-btn">View Stats</a>
+                                <button class="btn circular-btn levelUpBtn" data-id="${character.character_id}">Level-up!</button>
+                                <a href="game.html?character_id=${character.character_id}" class="btn circular-btn">Select</a>
+                            </div>
+                        </div>
+                        <!-- Character Image (Center) -->
+                        <div class="col-md-4 text-center character-container">
+                            <img src="../images/characters/caro_${character.name}.png" class="img character-image" alt="${character.name}">
+                        </div>
+                        <!-- Character Stats (Right Side) -->
+                        <div class="col-md-4 character-stats">
+                            <h1 class="stat-text">${character.character_id}</h1>
+                            <p class="stat-text character-name">${character.name}</p>
+                            <p class="stat-text">Level: ${character.level}</p>
+                            <p class="stat-text">House: ${character.house}</p>
+                            <p class="stat-text">Points: ${character.experience_points}</p>
+                        </div>
+                    </div>
+                </div>
             `;
             carouselInner.appendChild(carouselItem);
         });
-  
+    };
+
     fetchMethod(currentUrl + "/api/characters", callback);
-  });
+});
+
 
 
   //Battle 
@@ -159,5 +159,4 @@ document.addEventListener("DOMContentLoaded", function () {
           document.getElementById("battleResult").innerHTML = "<p>No battle data found.</p>";
       }
   });
-    }
-});
+    

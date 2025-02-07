@@ -1,76 +1,3 @@
-document.addEventListener("DOMContentLoaded", function () {
-    const token = localStorage.getItem("token");
-
-    const callback = (responseStatus, responseData) => {
-        console.log("responseStatus:", responseStatus);
-        console.log("responseData:", responseData);
-
-        const challengeList = document.getElementById("challengeList");
-        challengeList.innerHTML = ""; // Clear existing content
-
-        if (!responseData || responseData.length === 0) {
-            const emptyMessage = document.createElement("div");
-            emptyMessage.className = "d-flex justify-content-center";
-            emptyMessage.innerHTML = `
-                <div class="userChal-error text-center mt-3 col-8">
-                    <h3>No challenges created</h3>
-                    <p>You currently have not created any challenge</p>
-                    <a href="challenges.html" class="btn btn-primary mt-2">Create Challenges</a>
-                </div>
-            `;
-            challengeList.appendChild(emptyMessage);
-            return;
-        }
-
-        responseData.forEach((challenge) => {
-            const displayItem = document.createElement("div");
-            displayItem.className = "col-lg-3 col-md-4 col-sm-6 col-xs-12 p-3";
-            displayItem.innerHTML = `
-                <div class="challenge-card">
-                    <div class="card-body">
-                        <div class="card-text">
-                            <h5 class="challenges-card-title mt-5">${challenge.challenge}</h5>
-                        <p class="card-text">
-                            Challenge ID: ${challenge.challenge_id}<br>
-                            Skillpoints: ${challenge.skillpoints}<br>
-                        </p>
-
-                            <!-- Button Container for Side-by-Side Alignment -->
-<div class="d-flex justify-content-center align-items-center gap-3 mt-3">
-    <!-- Edit Button -->
-    <button class="btn edit-btn" data-id="${challenge.challenge_id}" data-bs-toggle="modal" data-bs-target="#editChallengeModal">
-        Edit
-    </button>
-
-    <!-- Delete Button -->
-    <button class="btn delete-btn" data-id="${challenge.challenge_id}">
-        Delete
-    </button>
-</div>
-
-                        </div>
-                    </div>
-                </div>
-            `;
-            challengeList.appendChild(displayItem);
-        });
-    };
-
-    // Attach event listener to the challengeList container
-    document.getElementById("challengeList").addEventListener("click", function (event) {
-        let clickedButton = event.target; // Get the clicked element
-
-        if (clickedButton.classList.contains("edit-btn") || clickedButton.classList.contains("delete-btn")) {
-            const challengeId = clickedButton.getAttribute("data-id");
-            localStorage.setItem("selectedChallengeId", challengeId);
-            console.log("Stored Challenge ID in localStorage:", challengeId);
-        }
-    });
-
-    // Fetch challenges from API
-    fetchMethod(currentUrl + `/api/challenges/user`, callback, "GET", null, token);
-});
-
 
 document.addEventListener("DOMContentLoaded", function () {
     const token = localStorage.getItem("token");
@@ -113,7 +40,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     fetchMethod(currentUrl + "/api/challenges/attempts", callback, "GET", null, token);
 });
-
 
 
 
@@ -170,6 +96,3 @@ document.addEventListener("DOMContentLoaded", function () {
         }, "POST", reviewData, token);
     });
 });
-
-
-

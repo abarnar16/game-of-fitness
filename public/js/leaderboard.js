@@ -11,13 +11,13 @@ document.addEventListener("DOMContentLoaded", function () {
            <span class="corner-rank">${character.rank}</span>
            <span class="house-flag">
   <a href="houseRanks.html">
-    <img src="./images/flag_${character.house}.png" alt="${character.house}">
+    <img src="./images/characters/houses/flag_${character.house}.png" alt="${character.house}">
   </a>
 </span>
            <div class="row align-items-center">
               <!-- Profile Image & Name -->
               <div class="col-12 col-sm-3 col-md-3 text-center">
-                <img src="./images/card_${character.character_name}.jpg" class="profile-img mb-2" alt="${character.character_name}">
+                <img src="./images/characters/cards/card_${character.character_name}.jpg" class="profile-img mb-2" alt="${character.character_name}">
                 <p class="name">${character.character_name}</p>
               </div>
               <!-- ID -->

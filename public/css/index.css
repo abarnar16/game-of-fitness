@@ -1,9 +1,11 @@
-
 /*hero section*/
 #hero{
     background-image: 
     linear-gradient(to bottom, rgba(0, 0, 0, 0.274), rgba(0, 0, 0, 0.414)), 
     url('../images/hero_bg.jpg');
+    background-size: cover; /* Ensures the background image covers the entire container */
+    background-position: center; /* Centers the background image */
+    background-repeat: no-repeat;
 }
 @font-face {
     font-family: 'GameOfThrones';
@@ -18,6 +20,7 @@
     text-align: center;
     text-shadow: 0px 0px 5px rgb(255, 187, 0), 0px -5px 5px rgb(49, 2, 2);
 }
+
 .sub-text{
     font-family: 'Jacquard 24', 'Press Start 2P', 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     font-size: 25px;
@@ -45,6 +48,9 @@
     height: 410px;
     filter: drop-shadow(0px 0px 100px rgb(35, 10, 0)); /* Apply drop shadow */
     animation: ellipticalFlow 2s infinite linear;
+    background-size: cover; /* Ensures the background image covers the entire container */
+    background-position: center; /* Centers the background image */
+    background-repeat: no-repeat;
 }
 
 

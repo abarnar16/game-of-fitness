@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", function () {
           <span class="ranks">${house.rank}</span>
           <div class="house-flag">
           <a href="houseRanks.html">
-          <img src="./images/house_${house.house}.png" alt="${house.house}">
+          <img src="./images/characters/houses/house_${house.house}.png" alt="${house.house}">
           </a>
           </div>
           <div class="house">${house.house}</div>

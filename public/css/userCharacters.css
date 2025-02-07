@@ -1,16 +1,56 @@
-/* Import Fonts */
+/* ============================= */
+/*          FONTS                */
+/* ============================= */
+
 @font-face {
     font-family: 'GameOfThrones';
     src: url('../fonts/Game of Thrones.ttf') format('truetype');
 }
 
+/* ============================= */
+/*       BACKGROUND EFFECTS      */
+/* ============================= */
+
+/* Glowing Mystical Background */
+body {
+    position: relative;
+    background: black;
+    font-family: "GameOfThrones";
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(0, 16, 140, 0.9) 5%, rgba(0, 0, 0, 0.8) 95%);
+    animation: mystGlow 5s infinite alternate ease-in-out;
+    filter: blur(5px);
+    z-index: -1;
+}
+
+/* Title Styling */
+.title {
+    font-family: 'GameOfThrones';
+    font-size: clamp(40px, 5vw, 60px);
+    color: rgb(72, 0, 0);
+    -webkit-text-stroke: 1px rgb(188, 153, 0);
+    text-shadow: 0px 0px 5px rgb(99, 0, 0), 0px -3px 2px rgb(70, 0, 136);
+}
+
+
+/* ============================= */
+/*       SNOWFALL ANIMATION      */
+/* ============================= */
 
 @keyframes snowfall {
     from { transform: translateY(0px); opacity: 1; }
     to { transform: translateY(100vh); opacity: 0; }
-  }
-  
-  .snowflake {
+}
+
+.snowflake {
     position: fixed;
     top: -10px;
     left: calc(100vw * var(--random-x));
@@ -21,9 +61,12 @@
     opacity: 0.7;
     animation: snowfall linear infinite;
     animation-duration: calc(5s + var(--random-speed));
-  }
+}
 
-  
+/* ============================= */
+/*       CHARACTER BUTTON        */
+/* ============================= */
+
 #createCharacter {
     background: linear-gradient(135deg, #8a006a, #1a0033);
     color: #ffcc00;
@@ -45,32 +88,20 @@
     transform: scale(1.1);
 }
 
+/* ============================= */
+/*      CHARACTER STYLING        */
+/* ============================= */
 
-/* House Flag Position (Top Left) */
-.house-flag {
-    position: absolute;
-    top: -3px; /* Keep some spacing from the top */
-    left: 345px; /* Move to the left corner */
-    z-index: 100; /* Ensure it's above other elements */
-}
-
-.house-flag img {
-    width: 120px; /* Maintain visibility */
-    height: auto;
-    filter: drop-shadow(2px 2px 3px rgb(194, 28, 28));
-}
-
-
-/* Character Image Styling */
 .character-container {
     display: flex;
     justify-content: center;
     align-items: center;
     position: relative;
+    overflow: visible !important; /* ✅ Allows glow effect to extend */
 }
 
 .character-image {
-    height: 500px; /* Maintain original height */
+    height: 500px;
     filter: drop-shadow(10px 10px 88px rgba(0, 255, 98, 0.873));
     animation: moveShadow 2s infinite alternate ease-in-out;
 }
@@ -79,7 +110,15 @@
     filter: drop-shadow(10px 10px 88px rgb(196, 166, 0));
 }
 
-/* Character Stats - Align to Right */
+@keyframes moveShadow {
+    0% { transform: translateX(-25px) translateY(0px); }
+    100% { transform: translateX(25px) translateY(-5px); }
+}
+
+/* ============================= */
+/*     CHARACTER STAT DISPLAY    */
+/* ============================= */
+
 .character-stats {
     position: relative;
     text-align: left;
@@ -105,43 +144,10 @@
     text-shadow: 0px 0px 5px rgb(99, 0, 0), 0px -3px 2px rgb(70, 0, 136);
 }
 
-/* Default Button Layout (Larger Screens - Vertical Stack) */
-.d-grid {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 15px;
-}
+/* ============================= */
+/*         BUTTON STYLES         */
+/* ============================= */
 
-/* Small Screens (Make All 4 Buttons in One Row) */
-@media (max-width: 768px) {
-    .d-grid {
-        display: flex !important; /* Ensure flexbox is applied */
-        flex-direction: row !important; /* Force row layout */
-        flex-wrap: nowrap !important; /* Prevent buttons from wrapping */
-        justify-content: center !important; /* Center the buttons */
-        gap: 10px; /* Space between buttons */
-    }
-
-    .circular-btn {
-        flex: 1 1 auto; /* Ensure buttons take equal space */
-        width: auto; /* Adjust size to fit in a row */
-        max-width: 80px; /* Prevents them from getting too large */
-        height: 60px; /* Keep button height uniform */
-    }
-}
-
-
-@keyframes moveShadow {
-    0% {
-        transform: translateX(-25px) translateY(0px);
-    }
-    100% {
-        transform: translateX(25px) translateY(-5px);
-    }
-}
-/* Circular Button Design */
 .circular-btn {
     width: 70px;
     height: 70px;
@@ -149,7 +155,6 @@
     border: 2px solid #ffcc00;
     background: linear-gradient(135deg, #3d0e05, #5a3e1b);
     color: #ffcc00;
-    text-align: center;
     font-size: 12px;
     font-family: 'Jacquard 24', serif;
     cursor: pointer;
@@ -167,66 +172,31 @@
     box-shadow: 0 0 25px rgba(255, 204, 0, 1), 0 0 40px rgba(255, 140, 0, 1);
 }
 
-/* Background Styling */
-body {
-    position: relative;
-    background: black;
-    font-family: "GameofThrones";
+/* ============================= */
+/*        RESPONSIVENESS FIX     */
+/* ============================= */
+
+@media (max-width: 768px) {
+    .d-grid {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important; /*  Prevents overflow */
+        justify-content: center !important;
+        gap: 10px;
+    }
+
+    .circular-btn {
+        flex: 1 1 auto; 
+        max-width: 80px; 
+        height: 60px;
+    }
 }
 
-/* Glowing Mystical Background */
-body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(circle, rgba(0, 16, 140, 0.9) 5%, rgba(0, 0, 0, 0.8) 95%);
-    animation: mystGlow 5s infinite alternate ease-in-out;
-    filter: blur(5px);
-    z-index: -1;
-}
+/* ============================= */
+/*      MODAL DESIGN STYLES      */
+/* ============================= */
 
-/* Title */
-.title {
-    font-family: 'GameOfThrones';
-    font-size: clamp(40px, 5vw, 60px);
-    color: rgb(72, 0, 0);
-    -webkit-text-stroke: 1px rgb(188, 153, 0);
-    text-shadow: 0px 0px 5px rgb(99, 0, 0), 0px -3px 2px rgb(70, 0, 136);
-}
-
-/* Fix Overlapping Issues */
-.carousel-inner {
-    overflow: visible !important; /* Ensures nothing hides buttons */
-}
-
-/* Ensure button is above other elements */
-.editCharacterBtn {
-    position: relative;
-    z-index: 1000; /* Ensure button is on top */
-}
-
-/* Prevent any invisible elements from blocking clicks */
-.container,
-.row {
-    position: relative;
-    pointer-events: auto; /* Allows clicking */
-}
-
-/* If any container is blocking, disable pointer-events */
-.blocking-container {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none; /* Prevents blocking clicks */
-}
-
-/*Modal*/
-/* 📜 Modal Background Overlay */
+/*  Modal Background Overlay */
 .modal-content {
     background-color: #dcc091; /* Add a parchment-like texture */
     background-size: cover;
@@ -235,7 +205,7 @@ body::before {
     box-shadow: 0px 0px 20px rgba(255, 223, 127, 0.6); /* Golden glowing effect */
 }
 
-/* 📜 Modal Header */
+/* Modal Header */
 .modal-header {
     background: linear-gradient(45deg, rgba(139, 69, 19, 0.8), rgba(255, 223, 127, 0.5));
     color: #3f0000; /* Dark brown title */
@@ -244,26 +214,26 @@ body::before {
     border-bottom: 3px solid #4d2c0c;
 }
 
-/* 📜 Modal Title */
+/* Modal Title */
 .modal-title {
     font-size: 22px;
     font-weight: bold;
     letter-spacing: 1px;
 }
 
-/* 📜 Close Button */
+/*  Close Button */
 .btn-close {
     filter: brightness(0) invert(1); /* White close button for visibility */
 }
 
-/* 📜 Modal Body */
+/*  Modal Body */
 .modal-body {
     padding: 20px;
     font-family: 'Jacquard 24', serif;
    
 }
 
-/* 📜 Input Fields */
+/* Input Fields */
 .form-control {
     background: rgba(255, 219, 164, 0.8); /* Light parchment color */
     border: 2px solid #8b4513; /* Dark brown border */
@@ -278,14 +248,14 @@ body::before {
     box-shadow: 0 0 10px rgba(147, 98, 53, 0.8); /* Golden glow effect */
 }
 
-/* 📜 Labels */
+/*  Labels */
 .form-label {
     font-size: 25px;
     color: #570909; /* Dark brown text */
     text-shadow: 1px 1px 2px rgb(255, 223, 125);
 }
 
-/* 📜 Submit Button */
+/* Submit Button */
 .btn-primary {
     color: rgb(249, 231, 192);
     background: linear-gradient(45deg, #320000, #3b0000); /* Golden-brown gradient */
@@ -300,4 +270,24 @@ body::before {
 .btn-primary:hover {
     box-shadow: 0px 0px 15px rgba(255, 215, 0, 0.9);
     transform: scale(1.05);
+}
+
+/* ============================= */
+/*        BUG FIXES              */
+/* ============================= */
+
+.carousel-inner {
+    overflow: visible !important; /*  Ensures nothing hides buttons or glow effects */
+}
+
+.container,
+.row {
+    position: relative;
+    pointer-events: auto;
+}
+
+/* Ensure button is above other elements */
+.editCharacterBtn {
+    position: relative;
+    z-index: 1000;
 }

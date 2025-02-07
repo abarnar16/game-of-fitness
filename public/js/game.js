@@ -1,3 +1,5 @@
+const randomInt = Math.floor(Math.random() * 5) + 1;
+
 document.addEventListener("DOMContentLoaded", function () {
     const menuButtons = document.querySelectorAll(".menu-btn");
     const sections = document.querySelectorAll(".game-section");
@@ -17,7 +19,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 
-document.addEventListener("DOMContentLoaded", function () {
+
+function fetchCharacterStats() {
     const token = localStorage.getItem("token");
 
     // Get character_id from URL params
@@ -29,34 +32,15 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-    // Function to fetch user skillpoints dynamically
-    function fetchUserSkillpoints() {
-        fetchMethod(`${currentUrl}/api/users`, (responseStatus, responseData) => {
-            if (responseStatus === 200 && responseData.length > 0) {
-                const userSkillpoints = responseData[0].skillpoints; // Fetch latest skillpoints
-
-                // Store skillpoints in local storage
-                localStorage.setItem("skillpoints", userSkillpoints);
-
-                // Update UI if skillpoints are displayed
-                const skillpointsElement = document.getElementById("skillpoints");
-                if (skillpointsElement) {
-                    skillpointsElement.textContent = userSkillpoints;
-                }
-            } else {
-                console.error("Failed to fetch user skillpoints.");
-            }
-        }, "GET", null, token);
-    }
-
-    const callback = (responseStatus, responseData) => {
+    fetchMethod(`${currentUrl}/api/characters/stats/${characterId}?t=${new Date().getTime()}`, (responseStatus, responseData) => {
         if (responseStatus !== 200 || !responseData) {
             console.error("Failed to fetch character stats");
             return;
         }
 
-        // Retrieve skill points from local storage (updated dynamically)
-        const skillpoints = localStorage.getItem("skillpoints") || 0;
+        // Retrieve latest skill points dynamically from API (not from local storage)
+        fetchUserSkillpoints();
+
         const characterLevel = responseData.level; // Fetch character level from API
 
         // Store the character level in local storage
@@ -68,16 +52,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Dynamically set the character image
         charImgContainer.innerHTML = `
-        <div class="character position-relative">
-            <img src="/images/characters/caro_${responseData.character_name}.png" 
-                 class="character-image img-fluid" 
-                 alt="${responseData.character_name}">
-            <div class="XP-container">
-                <div class="XP">XP: ${responseData.experience_points}</div>
-                <div class="XP">Skillpoints: <span id="skillpoints">${skillpoints}</span></div>
-                <div class="XP">Level: <span id="character-level">${characterLevel}</span></div>
+            <div class="character position-relative">
+                <img src="../images/characters/caro_${responseData.character_name}.png" 
+                     class="img character-image" 
+                     alt="${responseData.character_name}" 
+                     onerror="this.onerror=null; this.src='../images/characters/new/char_${randomInt}.png'">
+                <div class="XP-container">
+                    <div class="XP">XP: ${responseData.experience_points}</div>
+                    <div class="XP">Skillpoints: <span id="skillpoints">Loading...</span></div>
+                    <div class="XP">Level: <span id="character-level">${characterLevel}</span></div>
+                </div>
             </div>
-        </div>
         `;
 
         // Group artifacts by name & count duplicates
@@ -154,12 +139,34 @@ document.addEventListener("DOMContentLoaded", function () {
             this.classList.add("active");
             document.getElementById("artifact-btn").classList.remove("active");
         });
-    };
+    }, "GET", null, token);
+}
 
-    // Fetch character stats
-    fetchMethod(`${currentUrl}/api/characters/stats/${characterId}`, callback, "GET", null, token);
+// Function to fetch user skillpoints dynamically
+function fetchUserSkillpoints() {
+    const token = localStorage.getItem("token");
 
-    // Fetch latest skillpoints
+    fetchMethod(`${currentUrl}/api/users?t=${new Date().getTime()}`, (responseStatus, responseData) => {
+        if (responseStatus === 200 && responseData.length > 0) {
+            const userSkillpoints = responseData[0].skillpoints; // Fetch latest skillpoints
+
+            // Store skillpoints in local storage
+            localStorage.setItem("skillpoints", userSkillpoints);
+
+            // Update UI dynamically with the latest skillpoints
+            const skillpointsElement = document.getElementById("skillpoints");
+            if (skillpointsElement) {
+                skillpointsElement.textContent = userSkillpoints;
+            }
+        } else {
+            console.error("Failed to fetch user skillpoints.");
+        }
+    }, "GET", null, token);
+}
+
+// Automatically fetch character stats and skill points on page load
+document.addEventListener("DOMContentLoaded", function () {
+    fetchCharacterStats();
     fetchUserSkillpoints();
 });
 
@@ -267,17 +274,23 @@ document.addEventListener("DOMContentLoaded", function () {
     fetchMethod(`${currentUrl}/api/quests`, callback);
 });
 
-
-
-// Get all characters for battle: 
 document.addEventListener("DOMContentLoaded", function () {
+    const urlParams = new URLSearchParams(window.location.search);
+    const excludedCharacterId = Number(urlParams.get("character_id")); // Convert to Number
+
     const callback = (responseStatus, responseData) => {
-      console.log("responseStatus:", responseStatus);
-      console.log("responseData:", responseData);
-  
-      const characterList = document.getElementById("battles");
-      responseData.forEach((character) => {
-        
+        console.log("responseStatus:", responseStatus);
+        console.log("responseData:", responseData);
+
+        const characterList = document.getElementById("battles");
+
+        // Ensure container exists
+        if (!characterList) {
+            console.error("Element with ID 'battles' not found.");
+            return;
+        }
+
+        // Clear existing content
         characterList.innerHTML = `
             <div id="characterCarousel" class="carousel slide" data-bs-ride="carousel">
                 <div class="carousel-inner"></div>
@@ -294,46 +307,51 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const carouselInner = characterList.querySelector(".carousel-inner");
 
-        responseData.forEach((character, index) => {
+        // Filter out the character with the excluded ID
+        const filteredCharacters = responseData.filter(character => character.character_id !== excludedCharacterId);
+
+        if (filteredCharacters.length === 0) {
+            carouselInner.innerHTML = `<p class="text-center">No available characters for battle.</p>`;
+            return;
+        }
+
+        filteredCharacters.forEach((character, index) => {
             const isActive = index === 0 ? "active" : "";
             const carouselItem = document.createElement("div");
             carouselItem.className = `carousel-item ${isActive}`;
             carouselItem.innerHTML = `
-               <div class="container">
-    <div class="container">
-    <div class="row align-items-center">
-      
-
-        <!-- Buttons (Left Side) -->
-        <div class="col-md-4 d-flex justify-content-center align-items-center mt-3">
-            <div class="d-grid">
-                <button class="btn circular-btn battleBtn" data-id="${character.character_id}" data-name="${character.name}" data-house="${character.house}">Battle</button>
-            </div>
-        </div>
-
-        <!-- Character Image (Center) -->
-        <div class="col-md-4 text-center character-container">
-            <img src="../images/characters/caro_${character.name}.png" class="img character-image" alt="${character.name}">
-        </div>
-
-        <!-- Character Stats (Right Side) -->
-        <div class="col-md-4 character-stats">
-            <h1 class="stat-text">${character.character_id}</h1>
-            <p class="stat-text character-name">${character.name}</p>
-            <p class="stat-text">Level: ${character.level}</p>
-            <p class="stat-text">House: ${character.house}</p>
-            <p class="stat-text">Points: ${character.experience_points}</p>
-        </div>
-    </div>
-</div>
+                <div class="container">
+                    <div class="row align-items-center">
+                        <!-- Buttons (Left Side) -->
+                        <div class="col-md-4 d-flex justify-content-center align-items-center mt-3">
+                            <div class="d-grid">
+                                <button class="btn circular-btn battleBtn" data-id="${character.character_id}" data-name="${character.name}" data-house="${character.house}">Battle</button>
+                            </div>
+                        </div>
+                        <!-- Character Image (Center) -->
+                        <div class="col-md-4 text-center character-container">
+                           <img src="../images/characters/caro_${character.name}.png" 
+                                         class="img character-image" 
+                                         alt="${character.character_name}" 
+                                         onerror="this.onerror=null; this.src='../images/characters/new/char_${randomInt}.png'">
+                        </div>
+                        <!-- Character Stats (Right Side) -->
+                        <div class="col-md-4 character-stats">
+                            <h1 class="stat-text">${character.character_id}</h1>
+                            <p class="stat-text character-name">${character.name}</p>
+                            <p class="stat-text">Level: ${character.level}</p>
+                            <p class="stat-text">House: ${character.house}</p>
+                            <p class="stat-text">Points: ${character.experience_points}</p>
+                        </div>
+                    </div>
+                </div>
             `;
             carouselInner.appendChild(carouselItem);
         });
-    });
-}
-  
+    };
+
     fetchMethod(currentUrl + "/api/characters", callback);
-  });
+});
 
 
 
@@ -369,7 +387,7 @@ document.addEventListener("DOMContentLoaded", function () {
             console.log("Battle Response:", responseStatus, responseData);
 
             if (responseStatus === 200 || responseStatus === 201) {
-                // Prepare battle result message
+            // Prepare battle result message
                 
 const battleResult = responseData.battleResult;
 const yourCharacterName = responseData.yourCharacter.name;
@@ -393,8 +411,6 @@ const battleMessage = `
         </div>
     </div>
 `;
-
-
                 // Update modal content
                 document.getElementById("battleModalBody").innerHTML = battleMessage;
 
@@ -404,7 +420,10 @@ const battleMessage = `
 
                 // Refresh the page after modal closes
                 document.getElementById("battleModal").addEventListener("hidden.bs.modal", function () {
-                    location.reload();
+                    // Update UI instead of reloading
+                    fetchUserSkillpoints();  // Refresh skill points dynamically
+                    fetchCharacterStats();
+                
                 });
 
             } else {
@@ -421,3 +440,123 @@ const battleMessage = `
     });
 });
 
+document.addEventListener("DOMContentLoaded", function () {
+    const callback = (responseStatus, responseData) => {
+        console.log("responseStatus:", responseStatus);
+        console.log("responseData:", responseData);
+
+        const artifactList = document.getElementById("game");
+
+        // Clear previous content and create a Bootstrap row
+        artifactList.innerHTML = `<div class="row g-3" id="artifactRow"></div>`;
+        const artifactRow = document.getElementById("artifactRow");
+
+        responseData.forEach((artifact) => {
+            const displayItem = document.createElement("div");
+            displayItem.className = "col-lg-3 col-md-4 col-sm-6"; // 4 per row on large, 3 on medium, 2 on small screens
+            displayItem.innerHTML = `
+                <div class="artifact-card p-3 text-center">
+                    <div class="main-artifact-img">
+                        <img src="/images/artifacts/artifact_${artifact.name}.png" 
+                             class="img-fluid artifact-image"
+                             alt="${artifact.name}"
+                             data-bs-toggle="modal" 
+                             data-bs-target="#artifactModal"
+                             data-id="${artifact.artifact_id}"
+                             data-name="${artifact.name}"
+                             data-description="${artifact.description}"
+                             data-rarity="${artifact.rarity}"
+                             data-power="${artifact.power}">
+                    </div>
+                </div>
+            `;
+            artifactRow.appendChild(displayItem);
+        });
+
+        // Add event listener to images to populate modal
+        document.querySelectorAll(".artifact-image").forEach(image => {
+            image.addEventListener("click", function () {
+                const artifactId = this.getAttribute("data-id");
+                const artifactName = this.getAttribute("data-name");
+                const artifactDescription = this.getAttribute("data-description");
+                const artifactRarity = this.getAttribute("data-rarity");
+                const artifactPower = this.getAttribute("data-power");
+
+                // Set modal content
+                document.getElementById("modalArtifactTitle").innerText = artifactName;
+                document.getElementById("modalArtifactDescription").innerHTML = `
+                    <p><strong>Rarity:</strong> ${artifactRarity}</p>
+                    <p><strong>Power:</strong> ${artifactPower}</p>
+                    <p>${artifactDescription}</p>
+                `;
+                document.getElementById("modalBuyBtn").setAttribute("data-artifact-id", artifactId);
+            });
+        });
+
+        // Add event listener to Buy button inside modal
+        document.getElementById("modalBuyBtn").addEventListener("click", function () {
+            const artifactId = this.getAttribute("data-artifact-id");
+            console.log(`Buying artifact with ID: ${artifactId}`);
+            // Add fetchMethod or API call to process the purchase
+        });
+    };
+
+    fetchMethod(currentUrl + "/api/artifacts", callback);
+});
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const token = localStorage.getItem("token");
+    if (!token) return;
+
+    // Retrieve character_id from URL parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const characterId = urlParams.get("character_id");
+
+    if (!characterId) {
+        console.error("Character ID not found in URL parameters.");
+        return;
+    }
+
+    // Function to handle Buy button click
+    function buyArtifact(artifactId) {
+        if (!artifactId) {
+            alert("Error: Artifact ID not found.");
+            return;
+        }
+
+        const requestData = { artifact_id: artifactId };
+
+        fetchMethod(currentUrl + `/api/artifacts/buy/${characterId}`, function (responseStatus, responseData) {
+            console.log("Buy Artifact Response:", responseStatus, responseData);
+
+            if (responseStatus === 201) {
+                alert("Artifact purchased successfully!");
+                fetchCharacterStats();
+                fetchUserSkillpoints();
+            } else {
+                alert("Failed to purchase artifact.\n" + (responseData.message || JSON.stringify(responseData)));
+            }
+        }, "POST", requestData, token);
+    }
+
+    // Attach event listener to dynamically handle Buy button clicks
+    document.addEventListener("click", function (event) {
+        if (event.target.classList.contains("buyBtn")) {
+            const artifactId = event.target.getAttribute("data-artifact-id");
+            buyArtifact(artifactId);
+        }
+    });
+
+    // Attach event listener for modal Buy button
+    const modalBuyBtn = document.getElementById("modalBuyBtn");
+    if (modalBuyBtn) {
+        modalBuyBtn.addEventListener("click", function () {
+            const artifactId = this.getAttribute("data-artifact-id");
+            buyArtifact(artifactId);
+        });
+    }
+});
