@@ -170,8 +170,6 @@ document.addEventListener("DOMContentLoaded", function () {
     fetchUserSkillpoints();
 });
 
-
-
 // GET ALL QUESTS
 document.addEventListener("DOMContentLoaded", function () {
     

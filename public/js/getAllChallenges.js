@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", function () {
+function getAllchallenges(){
     const token = localStorage.getItem("token");
 
     const callback = (responseStatus, responseData) => {
@@ -105,6 +105,11 @@ document.addEventListener("DOMContentLoaded", function () {
     };
 
     fetchMethod(currentUrl + "/api/challenges", callback);
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    getAllchallenges();
+  
 });
 
 
@@ -146,7 +151,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 
                 if (responseStatus === 201) {
                     alert("Challenge successfully created!");
-                    location.reload(); 
+                    getAllchallenges();
                     // Close Modal After Successful Submission
                     let modalElement = document.getElementById("addChallengeModal");
                     let modalInstance = bootstrap.Modal.getInstance(modalElement);
@@ -220,7 +225,8 @@ document.addEventListener("DOMContentLoaded", function () {
                     localStorage.removeItem("selectedChallengeId");
                     localStorage.removeItem("isChallengeCompleted");
 
-                    location.reload(); // Refresh the page after submission
+                    getAllchallenges();
+                    
                 } else {
                     alert("Failed to update challenge.");
                 }
@@ -315,7 +321,7 @@ document.addEventListener("DOMContentLoaded", function () {
     
     document.addEventListener("DOMContentLoaded", function () {
         const token = localStorage.getItem("token");
-    
+
         document.addEventListener("click", function (event) {
             if (event.target.classList.contains("editReviewBtn")) {
                 const reviewItem = event.target.closest(".review-item");
@@ -341,7 +347,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     <textarea class="form-control mt-2 edit-review-text" placeholder="${currentReview}"></textarea>
                     <div class="mt-2">
                         <button class="btn btn-success btn-sm saveEditReviewBtn" data-id="${reviewId}">Save</button>
-                        <button class="btn btn-secondary btn-sm cancelEditReviewBtn">Cancel</button>
                         <button class="btn btn-sm btn-danger deleteReviewBtn" data-id="${reviewId}">Delete</button>
                     </div>
                 `;
@@ -388,11 +393,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     }, "PUT", updatedReview, token);
                 });
     
-                // Cancel editing - Restore original content with Delete button
-                reviewItem.querySelector(".cancelEditReviewBtn").addEventListener("click", function () {
-                    window.location.reload();
-
-                });
             }
         });
     });

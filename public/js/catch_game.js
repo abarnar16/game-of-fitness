@@ -148,9 +148,9 @@ function generatePrizes() {
         ) {
             prizes.removeChild(prize);
             clearInterval(fallInterval);
-            score++; 
+            score++;
         }
-
+    
         if (prizeBottom < basketBottom) {
             clearInterval(fallInterval);
             clearTimeout(prizeTimeout);
@@ -161,13 +161,20 @@ function generatePrizes() {
             completeQuest(score);
         
             alert('Game Over!\nYour Score is: ' + score);
-            location.reload();
+    
+            // Show "Start Game" button again
+            const startGameBtn = document.getElementById("startGameBtn");
+            startGameBtn.style.display = "block"; // Make button visible again
+            gameRunning = false; // Stop the game loop
+    
+            return;
         }
-
+    
         prizeBottom -= gameHeight * 0.02; // Prizes fall at 2% of game height per interval
         prize.style.bottom = prizeBottom + 'px';
         prize.style.left = prizeLeft + 'px';
     }
+    
 
     var fallInterval = setInterval(fallDownPrize, 40);
     var prizeTimeout = setTimeout(generatePrizes, 2000);
@@ -176,9 +183,18 @@ function generatePrizes() {
 // Start the game
 function startGame() {
     gameRunning = true;
-    generatePrizes();
+    score = 0; // Reset score
+
+    // Hide the start button
     document.getElementById("startGameBtn").style.display = "none";
+
+    // Clear existing prizes before starting a new game
+    document.querySelector(".prizes").innerHTML = "";
+
+    generatePrizes();
 }
+
+
 
 // Attach event listeners
 document.addEventListener("keydown", control);

@@ -24,7 +24,6 @@ body{
 .basket{
     width: 90px;
     height: 90px;
-    background-image: url(../images/quests/baskets/basket_icon.png);
     position: absolute;
     bottom: 15px;
     left: calc(50% - 35px);
@@ -34,7 +33,6 @@ body{
 
 .prize{
     position: absolute;
-    background: url(../images/prize-icon.png);
     background-size: cover; /* Ensures the background image covers the entire container*/
     background-position: center; /* Centers the background image */
     background-repeat: no-repeat;
