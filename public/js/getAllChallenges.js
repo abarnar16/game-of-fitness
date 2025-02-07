@@ -5,7 +5,11 @@ function getAllchallenges(){
         console.log("responseStatus:", responseStatus);
         console.log("responseData:", responseData);
 
+
+
         const challengeList = document.getElementById("challengeList");
+challengeList.innerHTML = ""; // Clear existing challenges before appending
+
         responseData.forEach((challenge) => {
             const displayItem = document.createElement("div");
             displayItem.className = "col-lg-3 col-md-4 col-sm-6 col-xs-12 p-3";
@@ -151,13 +155,14 @@ document.addEventListener("DOMContentLoaded", function () {
                 
                 if (responseStatus === 201) {
                     alert("Challenge successfully created!");
-                    getAllchallenges();
                     // Close Modal After Successful Submission
                     let modalElement = document.getElementById("addChallengeModal");
                     let modalInstance = bootstrap.Modal.getInstance(modalElement);
                     modalInstance.hide();
 
                     addChallengeForm.reset(); // Reset Form Fields
+                    getAllchallenges();
+
                 } else {
                     alert("Failed to create challenge.");
                 }
