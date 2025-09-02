@@ -26,7 +26,7 @@ CREATE TABLE FitnessChallenge (
     challenge_id INT AUTO_INCREMENT PRIMARY KEY,
     creator_id INT NOT NULL,
     challenge TEXT NOT NULL,
-    skillypoints INT NOT NULL
+    skillpoints INT NOT NULL
 );
 
 CREATE TABLE UserCompletion (
